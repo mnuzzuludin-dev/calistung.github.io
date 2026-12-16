@@ -1,0 +1,2921 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#6c63ff">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./logo-cangkir-sufi.png" type="image/png">
+<title>Dunia Cerdas — Belajar CALISTUNG</title>
+<style>
+:root{
+ --bg:#fffaf2;
+ --paper:#ffffff;
+ --ink:#2f3252;
+ --muted:#6e7291;
+ --line:#ece8ff;
+ --purple:#6c63ff;
+ --purple-dark:#5249d6;
+ --pink:#ff6f9c;
+ --pink-dark:#dc4d7b;
+ --mint:#2ec49c;
+ --mint-dark:#1e9f7c;
+ --blue:#4ea8ff;
+ --blue-dark:#2b86e0;
+ --yellow:#ffd447;
+ --yellow-dark:#dfa919;
+ --orange:#ff964f;
+ --orange-dark:#de752e;
+ --shadow:0 10px 26px rgba(64,66,120,0.08);
+ --radius:26px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+ margin:0;
+ background:radial-gradient(circle at top left,#eef6ff 0%,var(--bg) 48%,#fff4f8 100%);
+ font-family:"Trebuchet MS","Comic Sans MS","Segoe UI",Arial,sans-serif;
+ color:var(--ink);
+ min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer;border:0;outline-offset:3px}
+button:focus-visible,input:focus-visible{
+ outline:3px solid #25205f;
+ outline-offset:3px;
+}
+
+.shell{
+ max-width:1020px;
+ margin:0 auto;
+ padding:18px 18px 46px;
+}
+
+/* Top Bar */
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:22px;
+}
+.top-left,.top-right{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.brand-pill{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:var(--paper);
+ padding:8px 16px 8px 10px;
+ border-radius:999px;
+ box-shadow:var(--shadow);
+ border:2px solid #f0ecff;
+ text-align:left;
+}
+.brand-logo{
+ width:44px;
+ height:44px;
+ border-radius:12px;
+ background:#080808;
+ object-fit:contain;
+ display:block;
+}
+.brand-pill strong{display:block;font-size:18px;line-height:1.1;color:var(--ink)}
+.brand-pill small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+
+.home-btn{
+ display:none;
+ align-items:center;
+ gap:8px;
+ background:#fff;
+ color:var(--purple);
+ border:2px solid #dcd8ff;
+ border-radius:999px;
+ padding:11px 18px;
+ font-weight:900;
+ font-size:16px;
+ box-shadow:0 4px 0 #dcd8ff;
+ transition:.15s;
+}
+.home-btn.visible{display:inline-flex}
+.home-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #dcd8ff}
+
+.star-pill{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ background:#fff6d6;
+ color:#825b00;
+ border:2px solid #ffe285;
+ border-radius:999px;
+ padding:10px 18px;
+ font-weight:900;
+ font-size:16px;
+ box-shadow:0 4px 0 #f2cb57;
+ transition:.15s;
+}
+.star-pill:active{transform:translateY(3px);box-shadow:0 1px 0 #f2cb57}
+
+.icon-btn{
+ width:48px;
+ height:48px;
+ border-radius:16px;
+ background:var(--paper);
+ border:2px solid #ebe8ff;
+ box-shadow:0 4px 0 #e3dfff;
+ font-size:22px;
+ display:grid;
+ place-items:center;
+ transition:.15s;
+}
+.icon-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #e3dfff}
+
+/* Pages */
+.page{display:none;animation:popIn .24s ease}
+.page.active{display:block}
+@keyframes popIn{
+ from{opacity:0;transform:translateY(8px) scale(0.99)}
+ to{opacity:1;transform:none}
+}
+
+/* Home Hero */
+.hero{
+ background:linear-gradient(125deg,#6f67ff 0%,#8d86ff 55%,#ff8fb8 100%);
+ border-radius:30px;
+ padding:26px 28px;
+ color:#fff;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ box-shadow:0 16px 34px rgba(108,99,255,0.22);
+ margin-bottom:24px;
+}
+.hero-badge{
+ display:inline-block;
+ background:rgba(255,255,255,0.22);
+ padding:6px 14px;
+ border-radius:999px;
+ font-size:13px;
+ font-weight:900;
+ margin-bottom:10px;
+}
+.hero h1{
+ margin:0 0 8px;
+ font-size:clamp(24px,3.6vw,34px);
+ line-height:1.2;
+}
+.hero p{
+ margin:0 0 18px;
+ font-size:16px;
+ line-height:1.5;
+ max-width:500px;
+ opacity:0.95;
+}
+.hero-art{
+ font-size:clamp(68px,10vw,96px);
+ line-height:1;
+ filter:drop-shadow(0 10px 10px rgba(45,32,120,0.25));
+ user-select:none;
+}
+
+/* Buttons */
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ border-radius:18px;
+ padding:14px 22px;
+ font-weight:900;
+ font-size:17px;
+ background:var(--yellow);
+ color:#594000;
+ box-shadow:0 5px 0 var(--yellow-dark);
+ transition:.12s;
+ min-height:50px;
+}
+.btn:hover{filter:brightness(1.03)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--yellow-dark)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn.primary{background:var(--purple);color:#fff;box-shadow:0 5px 0 var(--purple-dark)}
+.btn.primary:active{box-shadow:0 1px 0 var(--purple-dark)}
+.btn.mint{background:var(--mint);color:#fff;box-shadow:0 5px 0 var(--mint-dark)}
+.btn.mint:active{box-shadow:0 1px 0 var(--mint-dark)}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--pink-dark)}
+.btn.pink:active{box-shadow:0 1px 0 var(--pink-dark)}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--blue-dark)}
+.btn.blue:active{box-shadow:0 1px 0 var(--blue-dark)}
+.btn.soft{background:#f1efff;color:var(--purple);box-shadow:0 4px 0 #dcd7ff}
+.btn.soft:active{box-shadow:0 1px 0 #dcd7ff}
+.btn.soft.active-tab{background:var(--purple);color:#fff;box-shadow:0 4px 0 var(--purple-dark)}
+
+/* Home Menu Grid */
+.home-title{
+ font-size:22px;
+ margin:0 0 14px;
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+.menu-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:16px;
+}
+.menu-card{
+ background:var(--paper);
+ border-radius:26px;
+ padding:22px 20px;
+ text-align:center;
+ border:3px solid transparent;
+ box-shadow:var(--shadow);
+ transition:transform .16s,box-shadow .16s;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ min-height:195px;
+}
+.menu-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(64,66,120,0.13)}
+.menu-card:active{transform:translateY(2px)}
+.menu-card .card-ico{
+ width:74px;
+ height:74px;
+ border-radius:24px;
+ display:grid;
+ place-items:center;
+ font-size:44px;
+ margin-bottom:12px;
+}
+.menu-card .card-title{display:block;margin:0 0 6px;font-size:21px;font-weight:900;color:var(--ink)}
+.menu-card .card-desc{display:block;margin:0;color:var(--muted);font-size:14px;line-height:1.4;font-weight:700}
+
+.c-read{border-color:#dcd8ff;background:linear-gradient(180deg,#ffffff 0%,#f5f3ff 100%)}
+.c-read .card-ico{background:#e7e3ff}
+.c-write{border-color:#ffd7e6;background:linear-gradient(180deg,#ffffff 0%,#fff3f8 100%)}
+.c-write .card-ico{background:#ffe0ec}
+.c-count{border-color:#c9f3e6;background:linear-gradient(180deg,#ffffff 0%,#f0fcf8 100%)}
+.c-count .card-ico{background:#d7faef}
+.c-games{border-color:#ffe7a6;background:linear-gradient(180deg,#ffffff 0%,#fff9e8 100%)}
+.c-games .card-ico{background:#fff0be}
+.c-quiz{border-color:#cbe7ff;background:linear-gradient(180deg,#ffffff 0%,#f1f8ff 100%)}
+.c-quiz .card-ico{background:#d9eeff}
+.c-progress{border-color:#ffe0c2;background:linear-gradient(180deg,#ffffff 0%,#fff6ee 100%)}
+.c-progress .card-ico{background:#ffe8d1}
+
+/* Page Header */
+.page-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:18px;
+}
+.page-head-title{display:flex;align-items:center;gap:12px}
+.page-head-title .badge-ico{
+ width:52px;height:52px;border-radius:18px;background:#fff;
+ display:grid;place-items:center;font-size:30px;box-shadow:var(--shadow);
+}
+.page-head h1{margin:0;font-size:clamp(22px,3vw,28px)}
+.page-head p{margin:3px 0 0;color:var(--muted);font-size:15px;font-weight:700}
+
+/* Mode Tabs inside Pages */
+.tab-bar{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:18px;
+}
+.subtab{display:none}
+.subtab.active{display:block;animation:popIn .2s ease}
+
+/* Panels & Boards */
+.panel{
+ background:var(--paper);
+ border:2px solid var(--line);
+ border-radius:var(--radius);
+ padding:22px;
+ box-shadow:var(--shadow);
+}
+.two-col{
+ display:grid;
+ grid-template-columns:1fr 1.15fr;
+ gap:18px;
+ align-items:start;
+}
+.big-board{
+ background:linear-gradient(180deg,#f5f3ff 0%,#ece9ff 100%);
+ border-radius:22px;
+ padding:24px 18px;
+ text-align:center;
+ min-height:250px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+.big-letter{
+ font-size:clamp(96px,15vw,138px);
+ font-weight:900;
+ line-height:1;
+ color:var(--purple);
+}
+.letter-case-pair{display:flex;align-items:center;justify-content:center;gap:16px;width:100%}
+.letter-case-item{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.letter-case-label{color:var(--muted);font-size:13px;font-weight:800}
+.letter-case-item .big-letter{font-size:clamp(72px,12vw,112px)}
+.letter-case-divider{font-size:24px;font-weight:900;color:var(--muted)}
+.letter-tile-pair{display:flex;align-items:baseline;justify-content:center;gap:3px;font-size:20px}
+.letter-tile-pair small{font-size:18px;color:var(--muted)}
+.big-word-pic{font-size:66px;line-height:1.1;margin:8px 0 4px}
+.big-word-text{font-size:28px;font-weight:900;color:var(--ink);letter-spacing:1px}
+.word-spelling{
+ display:inline-block;
+ margin:4px 0 8px;
+ padding:8px 14px;
+ border:2px solid #dcd8ff;
+ border-radius:14px;
+ background:#fff;
+ color:var(--purple-dark);
+ font-size:clamp(16px,3.8vw,22px);
+ font-weight:900;
+ letter-spacing:1px;
+}
+.controls{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ justify-content:center;
+ margin-top:16px;
+}
+
+/* Tactile Choice Grids */
+.letter-grid{
+ display:grid;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:10px;
+}
+.spelling-lesson{max-width:760px;margin:0 auto}
+.spelling-lesson>p{margin-top:0;font-weight:700}
+.spelling-stages{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.spelling-stage{
+ padding:18px;
+ border:2px solid var(--line);
+ border-radius:20px;
+ background:#faf9ff;
+}
+.spelling-stage h3{margin:0 0 6px}
+.spelling-stage>p{margin:0 0 12px;font-weight:700}
+.spelling-examples{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.spelling-example{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+ padding:10px 12px;
+ background:#fff;
+ border:1px solid var(--line);
+ border-radius:14px;
+}
+.spelling-equation{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:19px;font-weight:800}
+.spelling-equation strong{color:var(--purple);font-size:23px}
+.spelling-example small{color:var(--muted);font-weight:700}
+.choice-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px;
+}
+.choice-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile-btn{
+ background:#f6f5ff;
+ border:2px solid #e4e0ff;
+ border-radius:18px;
+ padding:13px 6px;
+ font-size:24px;
+ font-weight:900;
+ color:var(--ink);
+ box-shadow:0 4px 0 #e2ddff;
+ transition:.12s;
+ min-height:54px;
+}
+.tile-btn:hover{background:#eeecff}
+.tile-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #e2ddff}
+.tile-btn.selected{
+ background:#d7faef;
+ border-color:var(--mint);
+ color:#0e6c53;
+ box-shadow:0 4px 0 #8ee3ca;
+}
+.tile-btn.correct{
+ background:#d7faef;
+ border-color:var(--mint);
+ color:#0e6c53;
+}
+.tile-btn.wrong{
+ background:#ffe6ec;
+ border-color:#ff8ea8;
+ color:#a82a48;
+}
+
+/* Canvas Writing */
+.canvas-wrap{
+ background:#fff;
+ border:3px dashed #c8c2ff;
+ border-radius:22px;
+ padding:10px;
+ position:relative;
+}
+.canvas-wrap canvas{
+ width:100%;
+ height:280px;
+ display:block;
+ touch-action:none;
+ border-radius:14px;
+ background:repeating-linear-gradient(#ffffff,#ffffff 54px,#efedff 55px);
+}
+.color-dots{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ margin-top:14px;
+}
+.color-dot{
+ width:38px;
+ height:38px;
+ border-radius:50%;
+ border:3px solid #fff;
+ box-shadow:0 0 0 2px #ddd9ff;
+ transition:transform .15s;
+}
+.color-dot.active{transform:scale(1.18);box-shadow:0 0 0 3px var(--ink)}
+
+/* Math & Counting */
+.number-big{
+ font-size:clamp(84px,13vw,120px);
+ font-weight:900;
+ color:var(--orange);
+ line-height:1;
+}
+.apple-box{
+ background:#fff8e8;
+ border:2px solid #ffe4a8;
+ border-radius:20px;
+ padding:16px;
+ min-height:120px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ justify-content:center;
+ align-items:center;
+ font-size:32px;
+ margin-top:16px;
+}
+.math-card{
+ background:#f0fcf8;
+ border:2px solid #c6f3e4;
+ border-radius:22px;
+ padding:22px 16px;
+ text-align:center;
+ margin-bottom:16px;
+}
+.math-visual{
+ font-size:30px;
+ line-height:1.5;
+ margin-bottom:8px;
+ word-break:break-word;
+}
+.math-eq{
+ font-size:clamp(34px,6vw,48px);
+ font-weight:900;
+ color:var(--ink);
+}
+
+/* Feedback & Progress */
+.feedback{
+ min-height:36px;
+ margin-top:14px;
+ font-size:19px;
+ font-weight:900;
+ text-align:center;
+}
+.good{color:#159a74}
+.bad{color:#d9536f}
+.info{color:#5d5aa8}
+.muted{color:var(--muted)}
+
+.progress{
+ height:16px;
+ background:#efedf9;
+ border-radius:999px;
+ overflow:hidden;
+ margin:12px 0;
+}
+.progress span{
+ display:block;
+ height:100%;
+ background:linear-gradient(90deg,#39d0a4,#ffd447);
+ border-radius:999px;
+ width:0;
+ transition:width .35s ease;
+}
+.stats-row{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;
+ margin-bottom:18px;
+}
+.stat-box{
+ background:var(--paper);
+ border:2px solid var(--line);
+ border-radius:22px;
+ padding:18px;
+ text-align:center;
+ box-shadow:var(--shadow);
+}
+.stat-box .s-ico{font-size:34px;margin-bottom:4px}
+.stat-box b{display:block;font-size:28px;color:var(--ink)}
+.stat-box small{font-size:14px;color:var(--muted);font-weight:700}
+
+.badge-list{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:14px;
+}
+.badge-item{
+ text-align:center;
+ background:#f9f8ff;
+ border:2px solid #ece9ff;
+ border-radius:20px;
+ padding:18px 12px;
+}
+.badge-item .b-ico{
+ font-size:42px;
+ display:block;
+ filter:grayscale(1);
+ opacity:.35;
+ margin-bottom:6px;
+}
+.badge-item.earned{
+ background:#fff9e6;
+ border-color:#ffe082;
+}
+.badge-item.earned .b-ico{filter:none;opacity:1}
+.badge-item strong{display:block;font-size:16px}
+.badge-item small{color:var(--muted);font-weight:700}
+
+.field{
+ width:100%;
+ padding:14px 16px;
+ border:2px solid #dcd8ff;
+ border-radius:16px;
+ font-size:18px;
+ font-weight:700;
+ margin:8px 0 14px;
+}
+.inline-notice{
+ margin-top:10px;
+ padding:10px 14px;
+ border-radius:14px;
+ font-weight:800;
+ font-size:14px;
+ display:none;
+}
+.inline-notice.show{display:block}
+.inline-notice.ok{background:#e3fbf3;color:#117a5c}
+.inline-notice.warn{background:#fff3e0;color:#995800}
+.connection-notice{
+ display:none;
+ margin:0 0 14px;
+ padding:12px 16px;
+ border-radius:16px;
+ background:#fff3e0;
+ color:#754700;
+ font-weight:800;
+}
+.connection-notice.show{display:block}
+.voice-notice{
+ display:none;
+ margin:0 0 14px;
+ padding:10px 14px;
+ border-radius:14px;
+ background:#fff3e0;
+ color:#754700;
+ font-weight:800;
+}
+.voice-notice.show{display:block}
+.learning-plan{margin:0 0 24px}
+.learning-plan h2{margin:0 0 6px;font-size:21px}
+.learning-plan>p{margin:0 0 14px}
+.plan-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plan-step{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:14px;
+ background:#f9f8ff;
+ border:2px solid var(--line);
+ border-radius:18px;
+}
+.plan-step.done{background:#eafaf4;border-color:#a6e8d2}
+.plan-step .plan-icon{font-size:26px}
+.plan-step strong{display:block}
+.plan-step .plan-action{margin-left:auto;white-space:nowrap}
+.backup-actions{display:flex;gap:10px;flex-wrap:wrap}
+.storage-notice{margin-top:12px}
+.offline-help{font-weight:700}
+
+/* Floating Star Toast */
+.toast{
+ position:fixed;
+ top:20px;
+ left:50%;
+ transform:translateX(-50%) translateY(-20px);
+ background:#fff7d1;
+ border:3px solid #ffd447;
+ color:#6b4c00;
+ font-weight:900;
+ font-size:19px;
+ padding:10px 22px;
+ border-radius:999px;
+ box-shadow:0 12px 28px rgba(0,0,0,0.14);
+ opacity:0;
+ pointer-events:none;
+ transition:.28s ease;
+ z-index:99;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.footer{
+ text-align:center;
+ color:#8f92ad;
+ font-size:13px;
+ font-weight:700;
+ padding-top:30px;
+}
+
+@media(max-width:860px){
+ .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two-col{grid-template-columns:1fr}
+ .letter-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .badge-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .plan-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .shell{padding:14px 14px 36px}
+ .topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:16px}
+ .top-left,.top-right{width:100%;justify-content:space-between;gap:8px}
+ .brand-pill{padding:5px 10px 5px 6px;gap:6px;min-width:0}
+ .brand-logo{width:36px;height:36px;border-radius:10px}
+ .brand-pill strong{font-size:16px}
+ .brand-pill small{font-size:11px}
+ .home-btn{padding:8px 11px;font-size:14px;min-height:42px}
+ .star-pill{padding:8px 12px;font-size:14px;min-height:42px}
+ .icon-btn{width:42px;height:42px;border-radius:14px}
+ .hero{padding:22px 20px;flex-direction:column;text-align:center}
+ .menu-grid{grid-template-columns:1fr}
+ .menu-card{min-height:150px;padding:18px}
+ .letter-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .choice-grid.cols-3{grid-template-columns:1fr}
+ .stats-row{grid-template-columns:1fr}
+ .btn{width:100%}
+ .controls .btn{width:auto;flex:1 1 140px}
+ .plan-list{grid-template-columns:1fr}
+ .plan-step{padding:12px}
+ .plan-step .plan-action{width:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+<body>
+<div class="toast" id="starToast">⭐ +1 Bintang!</div>
+
+<div class="shell">
+ <div class="connection-notice" id="connectionNotice" role="status" aria-live="polite">
+  <span id="connectionText"></span>
+  <button class="btn soft" id="reloadAppBtn" type="button" style="display:none;padding:8px 14px;min-height:40px" onclick="applyAppUpdate()">Perbarui aplikasi</button>
+ </div>
+ <div class="voice-notice" id="voiceNotice" role="status" aria-live="polite"></div>
+ <header class="topbar">
+  <div class="top-left">
+   <button class="brand-pill" onclick="showPage('home')" title="Ke Beranda">
+    <img class="brand-logo" src="./logo-cangkir-sufi.png" alt="Logo Cangkir Sufi Engineering">
+    <span><strong>Dunia Cerdas</strong><small>Belajar CALISTUNG</small></span>
+   </button>
+   <button class="home-btn" id="homeBtn" onclick="showPage('home')">🏡 Beranda</button>
+  </div>
+  <div class="top-right">
+   <button class="star-pill" onclick="showPage('progress')" title="Lihat Prestasi">⭐ <span id="topStars">0</span> Bintang</button>
+   <button class="icon-btn" id="soundBtn" title="Nyalakan atau matikan suara" aria-label="Suara">🔊</button>
+   <button class="icon-btn" onclick="showPage('settings')" title="Pengaturan" aria-label="Pengaturan">⚙️</button>
+  </div>
+ </header>
+
+ <!-- BERANDA -->
+ <section class="page active" id="page-home">
+  <div class="hero">
+   <div>
+    <span class="hero-badge">✨ BELAJAR SAMBIL BERMAIN</span>
+    <h1 id="greeting">Halo, Teman Hebat! 👋</h1>
+    <p>Pilih kegiatan seru di bawah ini. Kamu bisa belajar membaca, menulis, dan berhitung!</p>
+    <button class="btn" onclick="showPage('read')">🚀 Ayo Mulai Belajar!</button>
+   </div>
+   <div class="hero-art" aria-hidden="true">🦊📚</div>
+  </div>
+
+  <section class="panel learning-plan" aria-labelledby="planTitle">
+   <h2 id="planTitle">🗺️ Rencana belajar hari ini</h2>
+   <p class="muted" id="planProgress" aria-live="polite">Selesaikan satu latihan dari setiap kegiatan.</p>
+   <div class="plan-list" id="planList"></div>
+  </section>
+
+  <h2 class="home-title">🎯 Mau main dan belajar apa?</h2>
+  <div class="menu-grid">
+   <button class="menu-card c-read" onclick="showPage('read')">
+    <span class="card-ico">📖</span>
+    <span class="card-title">Membaca</span>
+    <span class="card-desc">Huruf A–Z, suku kata, &amp; baca suara</span>
+   </button>
+   <button class="menu-card c-write" onclick="showPage('write')">
+    <span class="card-ico">✏️</span>
+    <span class="card-title">Menulis</span>
+    <span class="card-desc">Tebalkan huruf besar, kecil &amp; angka</span>
+   </button>
+   <button class="menu-card c-count" onclick="showPage('count')">
+    <span class="card-ico">🍎</span>
+    <span class="card-title">Berhitung</span>
+    <span class="card-desc">Kenal angka 1–20 &amp; hitung buah</span>
+   </button>
+   <button class="menu-card c-games" onclick="showPage('games')">
+    <span class="card-ico">🧩</span>
+    <span class="card-title">Tebak Huruf</span>
+    <span class="card-desc">Cari huruf pertama dari gambar</span>
+   </button>
+   <button class="menu-card c-quiz" onclick="showPage('quiz')">
+    <span class="card-ico">🎯</span>
+    <span class="card-title">Kuis Pintar</span>
+    <span class="card-desc">Jawab kuis &amp; kumpulkan bintang</span>
+   </button>
+   <button class="menu-card c-progress" onclick="showPage('progress')">
+    <span class="card-ico">🏆</span>
+    <span class="card-title">Prestasiku</span>
+    <span class="card-desc">Lihat bintang &amp; lencana hebat</span>
+   </button>
+  </div>
+ </section>
+
+ <!-- MEMBACA -->
+ <section class="page" id="page-read">
+  <div class="page-head">
+   <div class="page-head-title">
+    <div class="badge-ico">📖</div>
+    <div>
+     <h1>Belajar Membaca</h1>
+     <p>Pilih satu mode belajar di bawah ini.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="tab-bar" role="group" aria-label="Mode belajar membaca">
+   <button class="btn soft active-tab" id="readTab-letters" onclick="setReadTab('letters')">🔤 Huruf A–Z</button>
+   <button class="btn soft" id="readTab-syllables" onclick="setReadTab('syllables')">🗣️ Suku Kata</button>
+   <button class="btn soft" id="readTab-mic" onclick="setReadTab('mic')">🎙️ Baca &amp; Periksa</button>
+  </div>
+
+  <!-- Subtab 1: Huruf A-Z -->
+  <div class="subtab active" id="readPanel-letters">
+   <div class="two-col">
+    <div class="panel">
+     <div class="big-board">
+      <div class="letter-case-pair" role="group" aria-label="Pasangan huruf kapital dan nonkapital">
+       <div class="letter-case-item">
+        <span class="letter-case-label">Huruf besar (kapital)</span>
+        <strong class="big-letter" id="letterBig">A</strong>
+       </div>
+       <span class="letter-case-divider" aria-hidden="true">=</span>
+       <div class="letter-case-item">
+        <span class="letter-case-label">Huruf kecil (nonkapital)</span>
+        <strong class="big-letter" id="letterSmall">a</strong>
+       </div>
+      </div>
+      <div class="big-word-pic" id="letterPicture">🍎</div>
+      <div class="big-word-text" id="wordName">APEL</div>
+      <p class="muted" id="letterExample" style="margin:6px 0 0;font-weight:700">Huruf besar A dan huruf kecil a berbunyi sama. A untuk apel.</p>
+     </div>
+     <div class="controls">
+      <button class="btn soft" onclick="prevLetter()">⬅️ Sebelum</button>
+      <button class="btn primary" onclick="speakLetter()">🔊 Dengarkan</button>
+      <button class="btn mint" onclick="nextLetter()">Lanjut ➡️</button>
+     </div>
+    </div>
+    <div class="panel">
+     <h3 style="margin-top:0">Pilih pasangan huruf besar dan kecil:</h3>
+     <div class="letter-grid" id="alphabet"></div>
+    </div>
+   </div>
+  </div>
+
+  <!-- Subtab 2: Suku Kata -->
+  <div class="subtab" id="readPanel-syllables">
+   <div class="panel spelling-lesson">
+    <p class="muted">Ikuti urutannya. Kenali bunyi huruf, eja perlahan, lalu gabungkan menjadi suku kata dan kata.</p>
+    <div class="spelling-stages">
+     <section class="spelling-stage" aria-labelledby="spellTwoTitle">
+      <h3 id="spellTwoTitle">1. Dua huruf menjadi bunyi</h3>
+      <p class="muted">Satukan satu konsonan dan satu vokal.</p>
+      <div class="spelling-examples">
+       <div class="spelling-example"><div class="spelling-equation" role="img" aria-label="B ditambah A menjadi BA"><span>B</span><span aria-hidden="true">+</span><span>A</span><span aria-hidden="true">=</span><strong>BA</strong></div></div>
+       <div class="spelling-example"><div class="spelling-equation" role="img" aria-label="K ditambah U menjadi KU"><span>K</span><span aria-hidden="true">+</span><span>U</span><span aria-hidden="true">=</span><strong>KU</strong></div></div>
+       <div class="spelling-example"><div class="spelling-equation" role="img" aria-label="S ditambah I menjadi SI"><span>S</span><span aria-hidden="true">+</span><span>I</span><span aria-hidden="true">=</span><strong>SI</strong></div></div>
+      </div>
+     </section>
+
+     <section class="spelling-stage" aria-labelledby="spellThreeTitle">
+      <h3 id="spellThreeTitle">2. Tiga huruf menjadi suku kata</h3>
+      <p class="muted">Bunyikan setiap huruf berurutan, lalu satukan.</p>
+      <div class="spelling-examples">
+       <div class="spelling-example"><div class="spelling-equation" role="img" aria-label="K ditambah A ditambah N menjadi KAN"><span>K</span><span aria-hidden="true">+</span><span>A</span><span aria-hidden="true">+</span><span>N</span><span aria-hidden="true">=</span><strong>KAN</strong></div><small>MA + KAN = MAKAN</small></div>
+       <div class="spelling-example"><div class="spelling-equation" role="img" aria-label="B ditambah U ditambah K menjadi BUK"><span>B</span><span aria-hidden="true">+</span><span>U</span><span aria-hidden="true">+</span><span>K</span><span aria-hidden="true">=</span><strong>BUK</strong></div><small>BUK + TI = BUKTI</small></div>
+      </div>
+     </section>
+
+     <section class="spelling-stage" aria-labelledby="spellFourTitle">
+      <h3 id="spellFourTitle">3. Eja kata empat huruf</h3>
+      <p class="muted">Ucapkan huruf satu per satu, lalu baca kata utuhnya.</p>
+      <div class="spelling-examples">
+       <div class="spelling-example"><div class="spelling-equation" role="img" aria-label="B, U, K, U menjadi BUKU"><span>B</span><span>+</span><span>U</span><span>+</span><span>K</span><span>+</span><span>U</span><span>=</span><strong>BUKU</strong></div><small>BU + KU</small></div>
+       <div class="spelling-example"><div class="spelling-equation" role="img" aria-label="B, O, L, A menjadi BOLA"><span>B</span><span>+</span><span>O</span><span>+</span><span>L</span><span>+</span><span>A</span><span>=</span><strong>BOLA</strong></div><small>BO + LA</small></div>
+       <div class="spelling-example"><div class="spelling-equation" role="img" aria-label="S, A, P, I menjadi SAPI"><span>S</span><span>+</span><span>A</span><span>+</span><span>P</span><span>+</span><span>I</span><span>=</span><strong>SAPI</strong></div><small>SA + PI</small></div>
+      </div>
+     </section>
+
+     <section class="spelling-stage" aria-labelledby="spellWordTitle">
+      <h3 id="spellWordTitle">4. Gabungkan suku kata menjadi kata</h3>
+      <p class="muted">Baca bagian-bagiannya, kemudian satukan tanpa jeda.</p>
+      <div class="spelling-examples">
+       <div class="spelling-example"><div class="spelling-equation" role="img" aria-label="KU digabung dengan CING menjadi KUCING"><span>KU</span><span aria-hidden="true">+</span><span>CING</span><span aria-hidden="true">=</span><strong>KUCING</strong></div><small aria-hidden="true">🐱</small></div>
+       <div class="spelling-example"><div class="spelling-equation" role="img" aria-label="SE digabung dengan KO lalu LAH menjadi SEKOLAH"><span>SE</span><span aria-hidden="true">+</span><span>KO</span><span aria-hidden="true">+</span><span>LAH</span><span aria-hidden="true">=</span><strong>SEKOLAH</strong></div><small aria-hidden="true">🏫</small></div>
+       <div class="spelling-example"><div class="spelling-equation" role="img" aria-label="PE digabung dengan LANG lalu I menjadi PELANGI"><span>PE</span><span aria-hidden="true">+</span><span>LANG</span><span aria-hidden="true">+</span><span>I</span><span aria-hidden="true">=</span><strong>PELANGI</strong></div><small aria-hidden="true">🌈</small></div>
+      </div>
+     </section>
+    </div>
+    <div class="controls">
+     <button class="btn primary" onclick="speakSpellingLesson()">🔊 Dengarkan contoh mengeja</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- Subtab 3: Baca dan Periksa -->
+  <div class="subtab" id="readPanel-mic">
+   <div class="panel" style="max-width:740px;margin:0 auto">
+    <div class="tab-bar" role="group" aria-label="Tingkat latihan membaca" style="justify-content:center;margin-bottom:16px">
+     <button class="btn soft" id="lvl-huruf" onclick="setReadLevel('huruf')">Huruf</button>
+     <button class="btn soft" id="lvl-suku" onclick="setReadLevel('suku')">Suku Kata</button>
+     <button class="btn soft active-tab" id="lvl-kata" onclick="setReadLevel('kata')">Kata</button>
+     <button class="btn soft" id="lvl-kalimat" onclick="setReadLevel('kalimat')">Kalimat</button>
+    </div>
+    <div class="big-board" style="min-height:200px">
+     <div id="readPicture" style="font-size:62px">📚</div>
+     <div id="readTarget" style="font-size:clamp(32px,6vw,50px);font-weight:900;color:var(--purple);margin:10px 0">BUKU</div>
+     <div id="readSpelling" class="word-spelling" role="status" aria-live="polite"></div>
+     <p id="readHint" class="muted" style="margin:0;font-weight:800">Bacalah kata di atas dengan jelas.</p>
+    </div>
+    <div class="controls">
+     <button class="btn soft" id="readExampleBtn" onclick="speakReadTarget()">🔊 Contoh Suara</button>
+     <button class="btn pink" id="readMicBtn" onclick="startReadingCheck()">🎙️ Mulai Baca</button>
+     <button class="btn mint" onclick="nextReadTarget()">Soal Lain ➡️</button>
+    </div>
+    <div style="margin-top:16px;padding:16px;background:#faf9ff;border-radius:18px;text-align:center">
+     <p id="readHeard" class="muted" style="margin:0;font-weight:800">Ketuk "Mulai Baca" lalu ucapkan dengan lantang.</p>
+     <div id="readFeedback" class="feedback" role="status" aria-live="polite"></div>
+     <div id="readManualWrap" style="margin-top:8px">
+      <button class="btn soft" onclick="markReadManual()" style="padding:10px 18px;font-size:15px;min-height:42px">✅ Sudah Saya Baca</button>
+     </div>
+     <small id="readSupport" class="muted" style="display:block;margin-top:8px">Untuk baca otomatis, gunakan Chrome/Edge, izinkan mikrofon, buka lewat http://localhost/calistung/ atau HTTPS, dan pastikan internet aktif. Jika tidak tersedia, tekan "Sudah Saya Baca".</small>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- MENULIS -->
+ <section class="page" id="page-write">
+  <div class="page-head">
+   <div class="page-head-title">
+    <div class="badge-ico">✏️</div>
+    <div>
+     <h1>Ayo Menulis</h1>
+     <p>Pilih huruf besar, huruf kecil, atau angka lalu ikuti panah putus-putus!</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="tab-bar" role="group" aria-label="Mode latihan menulis">
+   <button class="btn soft active-tab" id="writeMode-upper" onclick="setWriteMode('upper')">🔠 Huruf Besar (A–Z)</button>
+   <button class="btn soft" id="writeMode-lower" onclick="setWriteMode('lower')">🔡 Huruf Kecil (a–z)</button>
+   <button class="btn soft" id="writeMode-digit" onclick="setWriteMode('digit')">🔢 Angka (0–9)</button>
+  </div>
+
+  <div class="two-col">
+   <div class="panel" style="text-align:center">
+    <div class="big-board" style="min-height:210px">
+     <div class="big-letter" id="traceLetter">A</div>
+     <div style="font-size:44px;margin-top:6px" id="tracePic">🍎</div>
+     <strong id="traceWord" style="font-size:20px">APEL</strong>
+    </div>
+    <div class="controls">
+     <button class="btn soft" onclick="changeTrace(-1)">⬅️ Sebelum</button>
+     <button class="btn primary" onclick="speakTraceTarget()">🔊 Bunyi</button>
+     <button class="btn mint" onclick="changeTrace(1)">Lanjut ➡️</button>
+    </div>
+   </div>
+
+   <div class="panel">
+    <div class="canvas-wrap">
+     <canvas id="drawCanvas"></canvas>
+    </div>
+    <div class="color-dots" role="group" aria-label="Pilih warna pensil">
+     <button class="color-dot active" style="background:#6c63ff" onclick="setPenColor('#6c63ff',this)" title="Ungu" aria-label="Warna ungu" aria-pressed="true"></button>
+     <button class="color-dot" style="background:#ff6f9c" onclick="setPenColor('#ff6f9c',this)" title="Merah Muda" aria-label="Warna merah muda" aria-pressed="false"></button>
+     <button class="color-dot" style="background:#2ec49c" onclick="setPenColor('#2ec49c',this)" title="Hijau" aria-label="Warna hijau" aria-pressed="false"></button>
+     <button class="color-dot" style="background:#ff964f" onclick="setPenColor('#ff964f',this)" title="Oranye" aria-label="Warna oranye" aria-pressed="false"></button>
+    </div>
+    <div class="controls">
+     <button class="btn blue" id="demoWriteBtn" onclick="animateStrokeDemo()">▶️ Lihat Contoh</button>
+     <button class="btn soft" onclick="clearCanvas()">🧹 Hapus</button>
+     <button class="btn mint" onclick="saveWriting()">⭐ Selesai Menulis!</button>
+    </div>
+    <p class="muted" style="text-align:center;font-size:14px;font-weight:700;margin:10px 0 0">Ikuti urutan angka <b>1, 2, 3</b> dan tanda panah garis putus-putus.</p>
+    <div class="feedback" id="writeFeedback" role="status" aria-live="polite"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- BERHITUNG -->
+ <section class="page" id="page-count">
+  <div class="page-head">
+   <div class="page-head-title">
+    <div class="badge-ico">🍎</div>
+    <div>
+     <h1>Belajar Berhitung</h1>
+     <p>Hitung buah apel atau jawab soal tambah dan kurang!</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="tab-bar" role="group" aria-label="Mode belajar berhitung">
+   <button class="btn soft active-tab" id="countTab-numbers" onclick="setCountTab('numbers')">🔢 Kenal Angka 1–20</button>
+   <button class="btn soft" id="countTab-math" onclick="setCountTab('math')">➕ Hitung Seru</button>
+  </div>
+
+  <!-- Subtab 1: Kenal Angka -->
+  <div class="subtab active" id="countPanel-numbers">
+   <div class="panel" style="max-width:700px;margin:0 auto;text-align:center">
+    <div class="number-big" id="numberDisplay">1</div>
+    <div class="controls">
+     <button class="btn soft" onclick="changeNumber(-1)" style="min-width:74px;font-size:24px">➖</button>
+     <button class="btn primary" onclick="speakNumber()">🔊 Dengarkan Angka</button>
+     <button class="btn soft" onclick="changeNumber(1)" style="min-width:74px;font-size:24px">➕</button>
+    </div>
+    <div class="apple-box" id="countObjects">🍎</div>
+    <p class="muted" style="margin:10px 0 0;font-weight:800">Ayo hitung apelnya satu per satu!</p>
+   </div>
+  </div>
+
+  <!-- Subtab 2: Hitung Seru -->
+  <div class="subtab" id="countPanel-math">
+   <div class="panel" style="max-width:680px;margin:0 auto;text-align:center">
+    <div class="tab-bar" role="group" aria-label="Tingkat kesulitan berhitung" style="justify-content:center;margin-bottom:14px">
+     <button class="btn soft active-tab" id="mathLvl-easy" onclick="setMathLevel('easy')">🌱 Mudah (1–5)</button>
+     <button class="btn soft" id="mathLvl-medium" onclick="setMathLevel('medium')">⭐ Sedang (1–10)</button>
+     <button class="btn soft" id="mathLvl-hard" onclick="setMathLevel('hard')">🚀 Lanjut (1–20)</button>
+    </div>
+    <div class="math-card">
+     <div class="math-visual" id="mathVisual">🍎🍎 + 🍎</div>
+     <div class="math-eq" id="mathQuestion">2 + 1 = ?</div>
+    </div>
+    <p class="muted" style="font-weight:800;margin-bottom:12px">Pilih jawaban yang benar:</p>
+    <div class="choice-grid" id="mathChoices"></div>
+    <div class="feedback" id="mathFeedback" role="status" aria-live="polite"></div>
+    <div class="controls">
+     <button class="btn blue" onclick="newMath()">🔄 Soal Baru</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- TEBAK HURUF -->
+ <section class="page" id="page-games">
+  <div class="page-head">
+   <div class="page-head-title">
+    <div class="badge-ico">🧩</div>
+    <div>
+     <h1>Tebak Huruf Rahasia</h1>
+     <p>Huruf apakah yang hilang di depan kata ini?</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="panel" style="max-width:640px;margin:0 auto;text-align:center">
+   <div class="big-board" style="min-height:190px">
+    <div style="font-size:78px;line-height:1.1" id="gamePicture">🐱</div>
+    <div style="font-size:clamp(28px,6vw,40px);font-weight:900;letter-spacing:4px;margin-top:8px;color:var(--purple)" id="gameWord">_UCING</div>
+   </div>
+   <div class="choice-grid" id="gameChoices" style="margin-top:18px"></div>
+   <div class="feedback" id="gameFeedback" role="status" aria-live="polite"></div>
+   <div class="controls">
+    <button class="btn primary" onclick="newGame()">➡️ Gambar Lain</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- KUIS PINTAR -->
+ <section class="page" id="page-quiz">
+  <div class="page-head">
+   <div class="page-head-title">
+    <div class="badge-ico">🎯</div>
+    <div>
+     <h1>Kuis Pintar</h1>
+     <p>Jawab pertanyaan mudah dan raih 2 bintang!</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="panel" style="max-width:660px;margin:0 auto;text-align:center">
+   <div class="tab-bar" role="group" aria-label="Kategori kuis" style="justify-content:center;margin-bottom:10px">
+    <button class="btn soft active-tab" id="qCat-all" onclick="setQuizCategory('all')">🌟 Semua</button>
+    <button class="btn soft" id="qCat-read" onclick="setQuizCategory('read')">📖 Membaca</button>
+    <button class="btn soft" id="qCat-math" onclick="setQuizCategory('math')">🔢 Berhitung</button>
+    <button class="btn soft" id="qCat-world" onclick="setQuizCategory('world')">🐾 Dunia Sekitar</button>
+   </div>
+   <div class="tab-bar" role="group" aria-label="Mode kuis" style="justify-content:center;margin-bottom:14px">
+    <button class="btn soft active-tab" id="qMode-round" onclick="setQuizMode('round')" style="padding:10px 16px;font-size:15px;min-height:42px">🎯 Ronde 10 Soal</button>
+    <button class="btn soft" id="qMode-free" onclick="setQuizMode('free')" style="padding:10px 16px;font-size:15px;min-height:42px">📚 Jelajah Semua (115)</button>
+   </div>
+
+   <div id="quizActiveView">
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px">
+     <span class="star-pill" id="quizNumber">Ronde: 1 / 10</span>
+     <span class="star-pill" id="quizScorePill" style="background:#e8fbf4;border-color:#9ce8cf;color:#0e6c53;box-shadow:0 4px 0 #82dfc2">✅ Benar: 0</span>
+    </div>
+    <h2 id="quizQuestion" style="font-size:clamp(22px,4vw,28px);margin:10px 0 14px">Buah apakah ini?</h2>
+    <div style="font-size:76px;line-height:1.2;margin-bottom:16px" id="quizVisual">🍌</div>
+    <div class="choice-grid cols-3" id="quizChoices"></div>
+    <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+    <div class="controls">
+     <button class="btn soft" onclick="shuffleQuiz()">🔀 Acak Soal</button>
+     <button class="btn mint" id="quizNextBtn" onclick="nextQuiz()">➡️ Pertanyaan Berikutnya</button>
+    </div>
+   </div>
+
+   <div id="quizSummaryView" style="display:none;padding:14px 6px">
+    <div style="font-size:72px;line-height:1.1">🏆</div>
+    <h2 id="quizSummaryTitle" style="margin:10px 0 6px;font-size:28px">Ronde Selesai!</h2>
+    <p id="quizSummaryDesc" class="muted" style="font-size:17px;font-weight:800;margin:0 0 18px"></p>
+    <button class="btn primary" onclick="startNewQuizRound()">🔄 Main Ronde Baru</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- PRESTASI -->
+ <section class="page" id="page-progress">
+  <div class="page-head">
+   <div class="page-head-title">
+    <div class="badge-ico">🏆</div>
+    <div>
+     <h1>Prestasiku</h1>
+     <p>Setiap latihan membuatmu makin pintar!</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="stats-row">
+   <div class="stat-box"><div class="s-ico">⭐</div><b id="progressStars">0</b><small>Bintang Terkumpul</small></div>
+   <div class="stat-box"><div class="s-ico">📘</div><b id="progressLessons">0</b><small>Latihan Selesai</small></div>
+   <div class="stat-box"><div class="s-ico">🏅</div><b id="progressBadges">0</b><small>Lencana Terbuka</small></div>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+   <h3 style="margin:0 0 6px">🌟 Perjalanan Bintang</h3>
+   <div class="progress"><span id="progressBar"></span></div>
+   <small id="progressText" class="muted" style="font-weight:800">0 dari 20 bintang</small>
+  </div>
+
+  <div class="panel">
+   <h3 style="margin:0 0 14px">🎖️ Koleksi Lencana</h3>
+   <div class="badge-list" id="badgeList"></div>
+  </div>
+ </section>
+
+ <!-- PENGATURAN -->
+ <section class="page" id="page-settings">
+  <div class="page-head">
+   <div class="page-head-title">
+    <div class="badge-ico">⚙️</div>
+    <div>
+     <h1>Pengaturan</h1>
+     <p>Atur nama panggilan dan suara belajar.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="panel" style="max-width:580px;margin:0 auto">
+   <h3 style="margin-top:0">👧 Nama Anak</h3>
+   <label for="childName" class="muted" style="font-weight:700">Nama panggilan</label>
+   <input class="field" id="childName" maxlength="20" placeholder="Contoh: Aisyah">
+   <button class="btn primary" onclick="saveName()">💾 Simpan Nama</button>
+   <div class="inline-notice ok" id="nameNotice"></div>
+
+   <hr style="border:0;border-top:2px solid var(--line);margin:24px 0">
+
+   <h3>🔊 Suara Belajar</h3>
+   <p class="muted" style="font-weight:700">Semua latihan memakai satu suara bahasa Indonesia yang sama. Koneksi internet diperlukan untuk memutar suara.</p>
+   <button class="btn blue" onclick="speak('Halo teman hebat! Ayo kita belajar bersama!','sentence')">🔊 Coba Suara</button>
+
+   <hr style="border:0;border-top:2px solid var(--line);margin:24px 0">
+
+   <h3>💾 Cadangan Progres</h3>
+   <p class="muted" style="font-weight:700">Simpan salinan bintang dan nama ke file, lalu impor file itu di browser atau perangkat lain.</p>
+   <div class="backup-actions">
+    <button class="btn blue" onclick="exportProgress()">⬇️ Unduh Cadangan</button>
+    <button class="btn soft" onclick="$('importProgressFile').click()">⬆️ Pulihkan Cadangan</button>
+    <input id="importProgressFile" type="file" accept="application/json,.json" hidden onchange="importProgressFile(this)">
+   </div>
+   <div class="inline-notice storage-notice" id="backupNotice" role="status" aria-live="polite"></div>
+
+   <hr style="border:0;border-top:2px solid var(--line);margin:24px 0">
+
+   <h3>🔄 Mulai dari Awal</h3>
+   <p class="muted" style="font-weight:700">Semua bintang dan latihan tersimpan di perangkat ini.</p>
+   <div id="resetStep1">
+    <button class="btn soft" onclick="askReset()">🗑️ Atur Ulang Progres</button>
+   </div>
+   <div id="resetStep2" style="display:none;background:#fff4f6;padding:16px;border-radius:16px;border:2px solid #ffd1db">
+    <p style="margin:0 0 8px;font-weight:800;color:#9c2240">🔒 Verifikasi Orang Tua: Jawab soal ini untuk menghapus progres.</p>
+    <label for="parentGateAns" id="parentGateQ" style="display:block;font-weight:900;font-size:17px;margin-bottom:6px">Berapa 12 + 15?</label>
+    <input class="field" id="parentGateAns" type="number" inputmode="numeric" placeholder="Tulis jawaban..." style="max-width:220px;margin:4px 0 12px">
+    <div id="parentGateErr" class="muted" style="color:#c62849;font-weight:800;font-size:14px;margin-bottom:10px"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+     <button class="btn pink" onclick="confirmReset()">Ya, Hapus Progres</button>
+     <button class="btn soft" onclick="cancelReset()">Batal</button>
+    </div>
+   </div>
+   <div class="inline-notice ok" id="resetNotice"></div>
+  </div>
+ </section>
+
+ <div class="footer">🌈 Dunia Cerdas · Belajar Sambil Bermain</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const alphabetData=[
+ ['A','APEL','🍎'],['B','BOLA','⚽'],['C','CICAK','🦎'],['D','DONAT','🍩'],
+ ['E','ELANG','🦅'],['F','FLAMINGO','🦩'],['G','GAJAH','🐘'],['H','HARIMAU','🐯'],
+ ['I','IKAN','🐟'],['J','JERUK','🍊'],['K','KUCING','🐱'],['L','LEMON','🍋'],
+ ['M','MANGGA','🥭'],['N','NANAS','🍍'],['O','OBOR','🔦'],['P','PISANG','🍌'],
+ ['Q','QURAN','📖'],['R','ROTI','🍞'],['S','SAPI','🐮'],['T','TOPI','🧢'],
+ ['U','ULAR','🐍'],['V','VAS','🏺'],['W','WAJAH','🙂'],['X','XILOFON','🎼'],
+ ['Y','YOYO','🪀'],['Z','ZEBRA','🦓']
+];
+
+const STORAGE_KEY='duniaCerdas';
+const PLAN_STEPS=[
+ {id:'read',title:'Membaca',icon:'📖',page:'read'},
+ {id:'write',title:'Menulis',icon:'✏️',page:'write'},
+ {id:'count',title:'Berhitung',icon:'🍎',page:'count'}
+];
+let storageFailed=false;
+function showConnectionNotice(message,visible=true){
+ $('connectionText').textContent=message;
+ $('connectionNotice').classList.toggle('show',visible);
+}
+function showVoiceNotice(message){
+ $('voiceNotice').textContent=message;
+ $('voiceNotice').classList.toggle('show',Boolean(message));
+}
+function showBackupNotice(message,type='warn'){
+ const n=$('backupNotice');
+ n.textContent=message;
+ n.className='inline-notice storage-notice '+type+' show';
+}
+function todayKey(){
+ const d=new Date();
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function normalizedState(parsed){
+ const done=Array.isArray(parsed.planDone)?parsed.planDone.filter(id=>PLAN_STEPS.some(s=>s.id===id)):[];
+ return{
+  stars:Number.isFinite(Number(parsed.stars))&&Number(parsed.stars)>=0?Math.floor(Number(parsed.stars)):0,
+  lessons:Number.isFinite(Number(parsed.lessons))&&Number(parsed.lessons)>=0?Math.floor(Number(parsed.lessons)):0,
+  name:String(parsed.name||'').trim().slice(0,20),
+  sound:parsed.sound!==false,
+  planDate:/^\d{4}-\d{2}-\d{2}$/.test(parsed.planDate||'')?parsed.planDate:todayKey(),
+  planDone:parsed.planDate===todayKey()?Array.from(new Set(done)):[]
+ };
+}
+function loadState(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(raw){
+   const parsed=JSON.parse(raw);
+   if(parsed&&typeof parsed==='object')return normalizedState(parsed);
+   showConnectionNotice('Data progres tersimpan tidak dapat dibaca. Pulihkan dari file cadangan di Pengaturan.');
+  }
+ }catch(e){
+  storageFailed=true;
+  showConnectionNotice('Penyimpanan browser tidak dapat dibaca. Progres mungkin tidak tersimpan; buat atau pulihkan cadangan di Pengaturan.');
+ }
+ return normalizedState({});
+}
+let state=loadState();
+const SPEECH_RATE=0.90;
+let letterIndex=0,traceIndex=0,currentNumber=1;
+let mathAns=3,mathDone=false;
+let gameAnswer='',gameWordFull='',gameDone=false;
+let quizIndex=0,quizAnswered=false;
+let penColor='#6c63ff';
+
+function ensurePlanDate(){
+ if(state.planDate!==todayKey()){
+  state.planDate=todayKey();
+  state.planDone=[];
+ }
+}
+function persist(){
+ ensurePlanDate();
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  if(storageFailed){
+   storageFailed=false;
+   showConnectionNotice('',false);
+   showBackupNotice('✅ Penyimpanan progres kembali berfungsi.','ok');
+  }
+ }catch(e){
+  storageFailed=true;
+  showBackupNotice('Progres hanya tersimpan sementara di halaman ini. Periksa ruang dan izin penyimpanan browser, atau unduh cadangan.','warn');
+  showConnectionNotice('Penyimpanan browser gagal. Progres terbaru belum tersimpan; unduh cadangan sebelum menutup halaman.');
+ }
+ updateStats();
+ renderPlan();
+}
+
+function playTone(good){
+ if(!state.sound)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  const ctxAudio=new AC();
+  const now=ctxAudio.currentTime;
+  const notes=good?[523.25,659.25,783.99]:[320,260];
+  notes.forEach((freq,i)=>{
+   const osc=ctxAudio.createOscillator();
+   const gain=ctxAudio.createGain();
+   osc.type='sine';
+   osc.frequency.value=freq;
+   gain.gain.setValueAtTime(0.08,now+i*0.09);
+   gain.gain.exponentialRampToValueAtTime(0.001,now+i*0.09+0.18);
+   osc.connect(gain);gain.connect(ctxAudio.destination);
+   osc.start(now+i*0.09);osc.stop(now+i*0.09+0.2);
+  });
+ }catch(e){}
+}
+
+let toastTimer=null;
+function addReward(stars,activity){
+ state.stars+=stars;
+ state.lessons+=1;
+ ensurePlanDate();
+ if(PLAN_STEPS.some(step=>step.id===activity)&&!state.planDone.includes(activity)){
+  state.planDone.push(activity);
+ }
+ persist();
+ playTone(true);
+ const t=$('starToast');
+ t.textContent=`⭐ +${stars} Bintang Hebat!`;
+ t.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+function badgeCount(){return [5,10,20,35].filter(n=>state.stars>=n).length}
+
+function updateStats(){
+ $('topStars').textContent=state.stars;
+ $('progressStars').textContent=state.stars;
+ $('progressLessons').textContent=state.lessons;
+ const b=badgeCount();
+ $('progressBadges').textContent=b;
+ const milestones=[5,10,20,35];
+ const nextTarget=milestones.find(m=>state.stars<m)||35;
+ $('progressBar').style.width=Math.min(100,state.stars/nextTarget*100)+'%';
+ $('progressText').textContent=state.stars>=35
+  ?`🏆 Semua lencana terbuka! (${state.stars} bintang)`
+  :`${state.stars} dari ${nextTarget} bintang menuju lencana berikutnya`;
+ $('greeting').textContent=state.name?'Halo, '+state.name+'! 👋':'Halo, Teman Hebat! 👋';
+ $('soundBtn').textContent=state.sound?'🔊':'🔇';
+ $('soundBtn').setAttribute('aria-label',state.sound?'Matikan suara':'Nyalakan suara');
+}
+
+function renderPlan(){
+ if(!state)return;
+ ensurePlanDate();
+ const completed=state.planDone.length;
+ $('planProgress').textContent=completed===PLAN_STEPS.length
+  ?'Hebat! Semua kegiatan hari ini selesai. Besok ada rencana baru! 🎉'
+  :`${completed} dari ${PLAN_STEPS.length} kegiatan selesai. Pilih kegiatan berikutnya!`;
+ $('planList').innerHTML=PLAN_STEPS.map(step=>{
+  const done=state.planDone.includes(step.id);
+  return `<div class="plan-step ${done?'done':''}">
+   <span class="plan-icon" aria-hidden="true">${step.icon}</span>
+   <strong>${step.title}</strong>
+   <button class="btn soft plan-action" ${done?'disabled':''} onclick="startPlanStep('${step.id}')">${done?'✓ Selesai':'Mulai'}</button>
+  </div>`;
+ }).join('');
+}
+function syncSelectionButtons(){
+ document.querySelectorAll('.tab-bar[role="group"] button').forEach(button=>{
+  button.setAttribute('aria-pressed',button.classList.contains('active-tab')?'true':'false');
+ });
+}
+function startPlanStep(id){
+ const step=PLAN_STEPS.find(item=>item.id===id);
+ if(!step)return;
+ showPage(step.page);
+ if(id==='read')setReadTab('mic');
+ if(id==='count')setCountTab('math');
+}
+
+function showPage(name){
+ stopReadingCheck();
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const target=$('page-'+name);
+ if(!target)return;
+ target.classList.add('active');
+ $('homeBtn').classList.toggle('visible',name!=='home');
+ if(name==='progress')renderBadges();
+ if(name==='write')setTimeout(resizeCanvas,30);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function exportProgress(){
+ try{
+  const backup={app:'dunia-cerdas',version:1,exportedAt:new Date().toISOString(),progress:state};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='dunia-cerdas-cadangan-'+todayKey()+'.json';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  showBackupNotice('✅ Cadangan berhasil diunduh. Simpan file ini di tempat yang aman.','ok');
+ }catch(e){
+  showBackupNotice('Cadangan tidak dapat dibuat di browser ini. Coba browser lain atau periksa izin unduhan.','warn');
+ }
+}
+function validateBackup(data){
+ if(!data||data.app!=='dunia-cerdas'||data.version!==1||!data.progress||typeof data.progress!=='object'){
+  throw new Error('Format file cadangan tidak dikenali.');
+ }
+ const p=data.progress;
+ if(!Number.isSafeInteger(p.stars)||p.stars<0||!Number.isSafeInteger(p.lessons)||p.lessons<0||
+    typeof p.name!=='string'||p.name.length>20||typeof p.sound!=='boolean'||
+    !Array.isArray(p.planDone)||p.planDone.some(id=>!PLAN_STEPS.some(step=>step.id===id))){
+  throw new Error('Isi file cadangan tidak valid.');
+ }
+ return normalizedState(p);
+}
+async function importProgressFile(input){
+ const file=input.files&&input.files[0];
+ if(!file)return;
+ try{
+  if(file.size>1024*1024)throw new Error('Ukuran file terlalu besar. Pilih file cadangan yang ukurannya di bawah 1 MB.');
+  const text=await file.text();
+  const imported=validateBackup(JSON.parse(text));
+  state=imported;
+  persist();
+  renderBadges();
+  showBackupNotice('✅ Cadangan berhasil dipulihkan. Progres ini kini digunakan di perangkat ini.','ok');
+ }catch(e){
+  showBackupNotice(e.message||'File cadangan gagal dibaca. Pastikan file JSON berasal dari Dunia Cerdas.','warn');
+ }finally{
+  input.value='';
+ }
+}
+
+const idLetters={
+ A:'ah',B:'beh',C:'ceh',D:'deh',E:'eh',F:'ef',G:'geh',H:'hah',I:'ih',J:'jeh',
+ K:'kah',L:'el',M:'em',N:'en',O:'oh',P:'peh',Q:'kih',R:'er',S:'es',T:'teh',
+ U:'uh',V:'veh',W:'weh',X:'eks',Y:'yeh',Z:'zet'
+};
+const idSyllables={
+ BA:'bah',BI:'bih',BU:'buh',BE:'beh',BO:'boh',
+ CA:'cah',CI:'cih',CU:'cuh',
+ DA:'dah',DI:'dih',DU:'duh',
+ FA:'fah',FI:'fih',FU:'fuh',
+ GA:'gah',GI:'gih',GU:'guh',
+ HA:'hah',HI:'hih',HU:'huh',
+ JA:'jah',JI:'jih',JU:'juh',
+ KA:'kah',KI:'kih',KU:'kuh',
+ LA:'lah',LI:'lih',LU:'luh',
+ MA:'mah',MI:'mih',MU:'muh',
+ NA:'nah',NI:'nih',NU:'nuh',
+ PA:'pah',PI:'pih',PU:'puh',
+ RA:'rah',RI:'rih',RU:'ruh',
+ SA:'sah',SI:'sih',SU:'suh',
+ TA:'tah',TI:'tih',TU:'tuh',
+ WA:'wah',WI:'wih',YA:'yah',YU:'yuh',ZA:'zah',
+ BAN:'ban',DAN:'dan',KAN:'kan',MAN:'man',PAN:'pan',RAN:'ran',
+ SAN:'san',TAN:'tan',TAS:'tas',BUK:'buk',BIN:'bin',PIN:'pin'
+};
+const idWordSpeech={QURAN:"qur'an",XILOFON:'silofon'};
+const idNumbers=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas','dua belas','tiga belas','empat belas','lima belas','enam belas','tujuh belas','delapan belas','sembilan belas','dua puluh'];
+
+function formatIndonesianSpeech(text,mode='auto'){
+ const raw=String(text).trim();
+ if(mode==='letter'||(mode==='auto'&&/^[A-Za-z]$/.test(raw))){
+  const key=raw.toUpperCase();
+  return (idLetters[key]||raw.toLowerCase())+'.';
+ }
+ if(mode==='number'||(mode==='auto'&&/^\d+$/.test(raw))){
+  const n=Number(raw);
+  if(n>=0&&n<=20)return idNumbers[n]+'.';
+ }
+ if(mode==='syllable'){
+  const key=raw.toUpperCase();
+  return (idSyllables[key]||raw.toLowerCase())+'.';
+ }
+ if(mode==='word'){
+  const key=raw.toUpperCase();
+  return (idWordSpeech[key]||raw.toLowerCase())+'.';
+ }
+ const normalized=raw.replace(/\b[A-Z]{2,}\b/g,w=>idWordSpeech[w]||w.toLowerCase());
+ return /[.!?]$/.test(normalized)?normalized:normalized+'.';
+}
+
+let activeAudio=null,audioQueue=[],audioSession=0;
+function stopAllSpeech(){
+ audioSession++;
+ audioQueue=[];
+ if(activeAudio){
+  activeAudio.onended=activeAudio.onerror=null;
+  try{activeAudio.pause();activeAudio.currentTime=0;}catch(e){}
+  activeAudio=null;
+ }
+}
+
+function splitSpeechText(text,maxLength=150){
+ const sentences=String(text).match(/[^.!?]+[.!?]*/g)||[];
+ const chunks=[];
+ let current='';
+ sentences.forEach(sentence=>{
+  const clean=sentence.trim();
+  if(!clean)return;
+  if(clean.length<=maxLength){
+   if(current&&current.length+clean.length+1>maxLength){
+    chunks.push(current);
+    current=clean;
+   }else{
+    current=current?current+' '+clean:clean;
+   }
+   return;
+  }
+  if(current){chunks.push(current);current='';}
+  let part='';
+  clean.split(/\s+/).forEach(word=>{
+   if(part&&part.length+word.length+1>maxLength){
+    chunks.push(part);
+    part=word;
+   }else{
+    part=part?part+' '+word:word;
+   }
+  });
+  if(part)current=part;
+ });
+ if(current)chunks.push(current);
+ return chunks;
+}
+
+const audioCache=new Map();
+function playNextAudio(session){
+ if(session!==audioSession)return;
+ const spokenText=audioQueue.shift();
+ if(!spokenText){activeAudio=null;return;}
+ const url='https://translate.google.com/translate_tts?ie=UTF-8&tl=id&client=tw-ob&q='+encodeURIComponent(spokenText);
+ let audio=audioCache.get(spokenText);
+ try{
+  if(audio){
+   audio.currentTime=0;
+  }else{
+   audio=new Audio(url);
+   audio.preload='auto';
+   if(audioCache.size>=60)audioCache.delete(audioCache.keys().next().value);
+   audioCache.set(spokenText,audio);
+  }
+ }catch(e){
+  audioQueue=[];
+  showVoiceNotice('Suara bahasa Indonesia tidak dapat disiapkan. Periksa pengaturan audio browser.');
+  return;
+ }
+ activeAudio=audio;
+ audio.playbackRate=SPEECH_RATE;
+ let failed=false;
+ const fail=()=>{
+  if(failed||activeAudio!==audio||session!==audioSession)return;
+  failed=true;
+  audioCache.delete(spokenText);
+  activeAudio=null;
+  audioQueue=[];
+  showVoiceNotice('Suara bahasa Indonesia gagal diputar. Periksa koneksi internet atau pengaturan audio, lalu coba lagi.');
+ };
+ audio.onended=()=>{
+  if(activeAudio!==audio||session!==audioSession)return;
+  activeAudio=null;
+  playNextAudio(session);
+ };
+ audio.onerror=fail;
+ try{
+  const playback=audio.play();
+  if(playback&&typeof playback.catch==='function')playback.catch(fail);
+ }catch(e){
+  fail();
+ }
+}
+function playIndonesianAudio(spokenText){
+ if(typeof Audio==='undefined'){
+  showVoiceNotice('Browser ini tidak mendukung pemutar suara.');
+  return;
+ }
+ audioQueue=splitSpeechText(spokenText);
+ audioSession++;
+ showVoiceNotice('');
+ playNextAudio(audioSession);
+}
+
+function speak(text,mode='auto'){
+ if(!state.sound)return;
+ stopAllSpeech();
+ const spoken=formatIndonesianSpeech(text,mode);
+ playIndonesianAudio(spoken);
+}
+
+$('soundBtn').onclick=()=>{
+ state.sound=!state.sound;
+ persist();
+ if(state.sound)speak('Suara aktif');
+};
+
+/* MEMBACA */
+function setReadTab(tab){
+ if(tab!=='mic')stopReadingCheck();
+ ['letters','syllables','mic'].forEach(t=>{
+  $('readTab-'+t).classList.toggle('active-tab',t===tab);
+  $('readPanel-'+t).classList.toggle('active',t===tab);
+ });
+ syncSelectionButtons();
+}
+
+function renderAlphabet(){
+ $('alphabet').innerHTML=alphabetData.map((a,i)=>
+  `<button class="tile-btn ${i===letterIndex?'selected':''}" aria-label="Huruf besar ${a[0]} dan huruf kecil ${a[0].toLowerCase()}" aria-pressed="${i===letterIndex}" onclick="selectLetter(${i})"><span class="letter-tile-pair"><strong>${a[0]}</strong><small>${a[0].toLowerCase()}</small></span></button>`
+ ).join('');
+ const a=alphabetData[letterIndex];
+ $('letterBig').textContent=a[0];
+ $('letterSmall').textContent=a[0].toLowerCase();
+ $('letterExample').textContent=`Huruf besar ${a[0]} dan huruf kecil ${a[0].toLowerCase()} berbunyi sama. ${a[0]} untuk ${a[1].toLowerCase()}.`;
+ $('wordName').textContent=a[1];
+ $('letterPicture').textContent=a[2];
+}
+function selectLetter(i){letterIndex=i;renderAlphabet();speakLetter()}
+function nextLetter(){selectLetter((letterIndex+1)%alphabetData.length)}
+function prevLetter(){selectLetter((letterIndex-1+alphabetData.length)%alphabetData.length)}
+function speakLetter(){
+ const a=alphabetData[letterIndex];
+ const letterName=idLetters[a[0]]||a[0].toLowerCase();
+ const wordSpoken=idWordSpeech[a[1]]||a[1].toLowerCase();
+ speak(`Huruf besar ${letterName} dan huruf kecil ${letterName} berbunyi sama. ${letterName} untuk ${wordSpoken}.`,'sentence');
+}
+
+function speakSpellingLesson(){
+ speak(
+  'Bunyi huruf beh dan ah menjadi ba. Kah dan uh menjadi ku. Es dan ih menjadi si. '+
+  'Tiga huruf, kah, ah, en menjadi kan; ma dan kan menjadi makan. Beh, uh, kah menjadi buk; buk dan ti menjadi bukti. '+
+  'Empat huruf, beh, uh, kah, uh menjadi buku. Beh, oh, el, ah menjadi bola. Es, ah, pe, ih menjadi sapi. '+
+  'Sekarang gabungkan suku kata: ku dan cing menjadi kucing. Se, ko, lah menjadi sekolah. Pe, lang, i menjadi pelangi.',
+  'sentence'
+ );
+}
+
+/* BACA DAN PERIKSA */
+const readConsonants='BCDFGHJKLMNPRSTWY';
+const openSyllables=Array.from(readConsonants).flatMap(consonant=>
+ ['A','I','U','E','O'].map(vowel=>consonant+vowel)
+);
+const readSyllables=Array.from(new Set([
+ ...openSyllables,
+ 'AN','IN','UN','EN','ON','AL','IL','UL','EL','OL','AS','IS','US','ES','OS','AI','AU','OI',
+ 'BAN','BAS','BAT','BOL','BUK','CAN','CIL','DAN','DAS','GAM','GAN','GEL','GUN',
+ 'JAM','JAR','KAL','KAM','KAN','KAS','KAT','KEL','KOL','KUN','LAM','LAN','LAS',
+ 'LEM','LIN','LUN','MAN','MAS','MAT','MEL','MIN','MUN','NAN','NAS','PAN','PAS',
+ 'PAT','PEN','PIL','PIN','RAM','RAN','RAS','REM','RIN','SAN','SAS','SAT','SEL',
+ 'SEN','SIL','SIN','TAN','TAS','TEL','TIN','TON','WAN','YANG','ZAT',
+ 'TI','CING','LANG','LAH'
+]));
+const wordSyllableParts={
+ BUKU:['BU','KU'],BOLA:['BO','LA'],SAPI:['SA','PI'],MEJA:['ME','JA'],MATA:['MA','TA'],
+ TOPI:['TO','PI'],IKAN:['I','KAN'],APEL:['A','PEL'],PISANG:['PI','SANG'],KUCING:['KU','CING'],
+ BAJU:['BA','JU'],KUDA:['KU','DA'],ROTI:['RO','TI'],DONAT:['DO','NAT'],GIGI:['GI','GI'],
+ NASI:['NA','SI'],SUSU:['SU','SU'],KAKI:['KA','KI'],TANGAN:['TA','NGAN'],RUMAH:['RU','MAH'],
+ BUNGA:['BU','NGA'],POHON:['PO','HON'],AWAN:['A','WAN'],BULAN:['BU','LAN'],PAYUNG:['PA','YUNG'],
+ SEPATU:['SE','PA','TU'],KURSI:['KUR','SI'],LAMPU:['LAM','PU'],MOBIL:['MO','BIL'],KERETA:['KE','RE','TA']
+};
+const readSets={
+ huruf:alphabetData.map(a=>({text:a[0],pic:a[2],hint:'Ucapkan nama huruf ini.'})),
+ suku:readSyllables.map(t=>({text:t,pic:'🔤',letters:Array.from(t),hint:'Eja hurufnya, lalu baca suku kata ini.'})),
+ kata:[
+  ['BUKU','📚'],['BOLA','⚽'],['SAPI','🐮'],['MEJA','🪑'],['MATA','👀'],
+  ['TOPI','🧢'],['IKAN','🐟'],['APEL','🍎'],['PISANG','🍌'],['KUCING','🐱'],
+  ['BAJU','👕'],['KUDA','🐴'],['ROTI','🍞'],['DONAT','🍩'],['GIGI','🦷'],
+  ['NASI','🍚'],['SUSU','🥛'],['KAKI','🦶'],['TANGAN','✋'],['RUMAH','🏠'],
+  ['BUNGA','🌸'],['POHON','🌳'],['AWAN','☁️'],['BULAN','🌙'],['PAYUNG','☂️'],
+  ['SEPATU','👟'],['KURSI','🪑'],['LAMPU','💡'],['MOBIL','🚗'],['KERETA','🚆']
+ ].map(a=>({text:a[0],pic:a[1],parts:wordSyllableParts[a[0]],hint:'Bacalah kata ini dengan jelas.'})),
+ kalimat:[
+  ['INI BUKU SAYA.','📚'],['BUDI MAKAN ROTI.','🍞'],['IBU MEMASAK NASI.','🍚'],
+  ['SAYA SUKA MEMBACA.','📖'],['ADIK MINUM SUSU.','🥛'],['KUCING TIDUR DI KURSI.','🐱'],
+  ['BOLA MERAH MILIK SITI.','⚽'],['AYAH MEMBACA KORAN PAGI.','📰'],['KAKAK MENULIS HURUF BARU.','✏️'],
+  ['BURUNG TERBANG DI AWAN.','🦅'],['IKAN BERENANG DI KOLAM.','🐟'],['SAYA MAKAN BUAH APEL.','🍎'],
+  ['MATAHARI BERSINAR TERANG SEKALI.','☀️'],['BINTANG BERSINAR PADA MALAM.','⭐'],['ADIK MEMAKAI TOPI BIRU.','🧢'],
+  ['BUNGA MAWAR TUMBUH INDAH.','🌹'],['SAPI MAKAN RUMPUT HIJAU.','🐮'],['KAMI PERGI KE SEKOLAH.','🏫'],
+  ['HUJAN TURUN MEMBASAHI BUMI.','🌧️'],['SAYA SUKA BERHITUNG BUAH.','🔢']
+ ].map(a=>({text:a[0],pic:a[1],hint:'Bacalah kalimat ini sampai selesai.'}))
+};
+let readLevel='kata',readIndex=0,recognition=null,activeRec=null,readBusy=false,micTimeout=null,micRetryTimer=null,readManualDone=false,micStartAt=0;
+function currentRead(){return readSets[readLevel][readIndex%readSets[readLevel].length]}
+function stopReadingCheck(label='🎙️ Mulai Baca'){
+ clearTimeout(micTimeout);
+ clearTimeout(micRetryTimer);
+ if(activeRec){
+  const prev=activeRec;
+  activeRec=null;
+  prev.onresult=prev.onerror=prev.onend=null;
+  try{prev.abort();}catch(e){}
+ }
+ if(recognition){
+  recognition.onresult=recognition.onerror=recognition.onend=null;
+  try{recognition.abort();}catch(e){}
+  recognition=null;
+ }
+ readBusy=false;
+ $('readMicBtn').disabled=false;
+ $('readMicBtn').textContent=label;
+}
+function renderReadTarget(){
+ stopReadingCheck('🎙️ Mulai Baca');
+ const r=currentRead();
+ readManualDone=false;
+ $('readTarget').textContent=r.text;
+ const spellingParts=readLevel==='suku'?r.letters:readLevel==='kata'?r.parts:null;
+ const showSpelling=Array.isArray(spellingParts);
+ $('readSpelling').textContent=showSpelling?'Eja: '+spellingParts.join(' + ')+' = '+r.text:'';
+ $('readSpelling').style.display=showSpelling?'inline-block':'none';
+ $('readExampleBtn').textContent=readLevel==='kata'||readLevel==='suku'?'🔊 Dengarkan Ejaan':'🔊 Contoh Suara';
+ $('readPicture').textContent=r.pic;
+ $('readHint').textContent=r.hint;
+ $('readHeard').textContent='Ketuk "Mulai Baca" lalu ucapkan dengan lantang.';
+ $('readFeedback').textContent='';
+ $('readFeedback').className='feedback';
+}
+function setReadLevel(level){
+ readLevel=level;
+ readIndex=0;
+ ['huruf','suku','kata','kalimat'].forEach(l=>$('lvl-'+l).classList.toggle('active-tab',l===level));
+ syncSelectionButtons();
+ renderReadTarget();
+}
+function nextReadTarget(){readIndex=(readIndex+1)%readSets[readLevel].length;renderReadTarget()}
+function speakReadTarget(){
+ if(readLevel==='suku'){
+  const syllable=currentRead();
+  const letterNames=syllable.letters.map(letter=>idLetters[letter]||letter.toLowerCase());
+  speak(
+   `Ayo mengeja suku kata ${syllable.text}. Hurufnya ${letterNames.join(', ')}. `+
+   `Gabungkan menjadi ${syllable.text}.`,
+   'sentence'
+  );
+  return;
+ }
+ if(readLevel==='kata'){
+  const word=currentRead();
+  const letterNames=Array.from(word.text.toUpperCase()).map(letter=>idLetters[letter]||letter.toLowerCase());
+  speak(
+   `Ayo mengeja kata ${word.text}. Hurufnya ${letterNames.join(', ')}. `+
+   `Suku katanya ${word.parts.join(', ')}. Gabungkan menjadi ${word.text}.`,
+   'sentence'
+  );
+  return;
+ }
+ const mode=readLevel==='huruf'?'letter':readLevel==='suku'?'syllable':readLevel==='kata'?'word':'sentence';
+ speak(currentRead().text,mode);
+}
+function normalizeSpeech(t){
+ return String(t||'').toLocaleLowerCase('id-ID').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?;:'"-]/g,' ').replace(/\s+/g,' ').trim();
+}
+function isReadingMatch(alternatives,targetRaw){
+ const upper=String(targetRaw).trim().toUpperCase();
+ const candidates=[normalizeSpeech(targetRaw)];
+ if(readLevel==='huruf'){
+  const l=idLetters[upper];
+  if(l)candidates.push(l,l.replace(/h$/,''));
+ }else if(readLevel==='suku'){
+  const s=idSyllables[upper];
+  if(s)candidates.push(s,s.replace(/h$/,''));
+ }else if(idWordSpeech[upper]){
+  candidates.push(normalizeSpeech(idWordSpeech[upper]));
+ }
+ return alternatives.some(alt=>{
+  const norm=normalizeSpeech(alt);
+  if(!norm)return false;
+  return candidates.some(c=>c&&(norm===c||norm.split(' ').includes(c)));
+ });
+}
+function markReadManual(){
+ if(readManualDone){nextReadTarget();return;}
+ readManualDone=true;
+ $('readFeedback').textContent='Bagus! Terus berlatih membaca ya! ⭐';
+ $('readFeedback').className='feedback good';
+ addReward(1,'read');
+}
+function startReadingCheck(retryAttempt=false){
+ stopAllSpeech();
+ if(readBusy&&!retryAttempt){
+  stopReadingCheck('🎙️ Mulai Baca');
+  $('readFeedback').textContent='Pemeriksaan dihentikan. Tekan "Mulai Baca" untuk coba lagi.';
+  $('readFeedback').className='feedback';
+  return;
+ }
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+  $('readFeedback').textContent='Pemeriksaan suara belum didukung browser ini. Coba Chrome atau Edge, atau pilih "Sudah Saya Baca" di bawah.';
+  $('readFeedback').className='feedback bad';
+  return;
+ }
+ stopReadingCheck('⏹️ Berhenti');
+ try{
+  const rec=new SR();
+  activeRec=rec;
+  recognition=rec;
+  rec.lang='id-ID';
+  rec.interimResults=false;
+  rec.maxAlternatives=5;
+  rec.continuous=false;
+  readBusy=true;
+  micStartAt=Date.now();
+  $('readMicBtn').textContent='⏹️ Berhenti';
+  $('readFeedback').textContent='Silakan membaca sekarang... 🎙️';
+  $('readFeedback').className='feedback';
+  clearTimeout(micTimeout);
+  micTimeout=setTimeout(()=>{
+   if(rec!==activeRec)return;
+   stopReadingCheck('🎙️ Coba Lagi');
+   $('readFeedback').textContent='Waktu mendengarkan habis. Silakan tekan "Coba Lagi" dan langsung membaca.';
+   $('readFeedback').className='feedback bad';
+  },10000);
+  rec.onresult=e=>{
+   if(rec!==activeRec)return;
+   const alts=Array.from(e.results[0]).map(x=>x.transcript);
+   const heard=alts[0]||'';
+   $('readHeard').textContent='Terdengar: “'+heard+'”';
+   if(isReadingMatch(alts,currentRead().text)){
+    $('readFeedback').textContent='Hebat sekali! Bacaanmu benar! 🌟';
+    $('readFeedback').className='feedback good';
+    addReward(2,'read');
+   }else{
+    $('readFeedback').textContent='Hampir benar! Dengarkan contoh, lalu coba lagi ya.';
+    $('readFeedback').className='feedback bad';
+    playTone(false);
+   }
+   stopReadingCheck('🎙️ Coba Lagi');
+  };
+  rec.onerror=e=>{
+   if(rec!==activeRec)return;
+   if(e.error==='aborted'&&!retryAttempt&&Date.now()-micStartAt<500){
+    stopReadingCheck('⏹️ Berhenti');
+    micRetryTimer=setTimeout(()=>startReadingCheck(true),180);
+    return;
+   }
+   const fileHint=location.protocol==='file:'?' Buka aplikasi melalui http://localhost/calistung/ atau HTTPS.':'';
+   const networkMessage=location.protocol==='file:'
+    ?'Layanan pengenalan suara browser gagal tersambung dari halaman file. Buka aplikasi lewat XAMPP di http://localhost/calistung/ atau HTTPS, dan pastikan internet aktif. Kamu tetap bisa tekan "Sudah Saya Baca".'
+    :'Layanan pengenalan suara browser tidak dapat dijangkau. Periksa koneksi internet atau coba lagi nanti. Kamu tetap bisa tekan "Sudah Saya Baca".';
+   const msg=
+    (e.error==='not-allowed'||e.error==='service-not-allowed')?'Izin mikrofon ditolak atau belum diizinkan.'+fileHint:
+    e.error==='no-speech'?'Suara belum terdengar. Coba ucapkan lebih jelas dekat mikrofon.':
+    e.error==='audio-capture'?'Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain.':
+    e.error==='network'?networkMessage:
+    'Pemeriksaan suara terganggu ('+e.error+'). Silakan coba lagi atau tekan "Sudah Saya Baca".';
+   $('readFeedback').textContent=msg;
+   $('readFeedback').className=e.error==='network'?'feedback info':'feedback bad';
+   stopReadingCheck('🎙️ Coba Lagi');
+  };
+  rec.onstart=()=>{
+   if(rec===activeRec){
+    $('readFeedback').textContent='Mikrofon siap. Ucapkan bacaan di atas sekarang.';
+    $('readFeedback').className='feedback';
+   }
+  };
+  rec.onend=()=>{
+   if(rec!==activeRec)return;
+   const feedback=$('readFeedback').textContent;
+   if(feedback==='Mikrofon siap. Ucapkan bacaan di atas sekarang.'||feedback==='Silakan membaca sekarang... 🎙️'){
+    $('readFeedback').textContent='Belum ada bacaan yang diterima. Tekan "Coba Lagi" dan ucapkan lebih dekat ke mikrofon, atau pilih "Sudah Saya Baca".';
+    $('readFeedback').className='feedback bad';
+   }
+   stopReadingCheck('🎙️ Coba Lagi');
+  };
+  rec.start();
+ }catch(err){
+  stopReadingCheck('🎙️ Coba Lagi');
+  const fileHint=location.protocol==='file:'?' Buka aplikasi melalui http://localhost atau HTTPS.':'';
+  $('readFeedback').textContent='Mikrofon tidak dapat dimulai. Periksa izin mikrofon dan pastikan tidak sedang dipakai aplikasi lain.'+fileHint;
+  $('readFeedback').className='feedback bad';
+ }
+}
+
+/* MENULIS */
+const canvas=$('drawCanvas'),ctx=canvas.getContext('2d');
+let drawing=false,hasDrawn=false;
+
+const letterStrokes={
+ A:[
+  [['M',50,10],['L',20,110]],
+  [['M',50,10],['L',80,110]],
+  [['M',30,76],['L',70,76]]
+ ],
+ B:[
+  [['M',26,10],['L',26,110]],
+  [['M',26,10],['L',56,10],['C',82,10,82,58,56,58],['L',26,58]],
+  [['M',26,58],['L',58,58],['C',86,58,86,110,58,110],['L',26,110]]
+ ],
+ C:[
+  [['M',80,28],['C',68,8,22,8,22,60],['C',22,112,68,112,80,92]]
+ ],
+ D:[
+  [['M',24,10],['L',24,110]],
+  [['M',24,10],['L',50,10],['C',86,10,86,110,50,110],['L',24,110]]
+ ],
+ E:[
+  [['M',26,10],['L',26,110]],
+  [['M',26,10],['L',76,10]],
+  [['M',26,58],['L',66,58]],
+  [['M',26,110],['L',76,110]]
+ ],
+ F:[
+  [['M',28,10],['L',28,110]],
+  [['M',28,10],['L',76,10]],
+  [['M',28,58],['L',66,58]]
+ ],
+ G:[
+  [['M',78,28],['C',66,8,20,8,20,60],['C',20,112,76,112,80,64]],
+  [['M',54,64],['L',82,64]]
+ ],
+ H:[
+  [['M',24,10],['L',24,110]],
+  [['M',76,10],['L',76,110]],
+  [['M',24,60],['L',76,60]]
+ ],
+ I:[
+  [['M',34,10],['L',66,10]],
+  [['M',50,10],['L',50,110]],
+  [['M',34,110],['L',66,110]]
+ ],
+ J:[
+  [['M',32,10],['L',74,10]],
+  [['M',62,10],['L',62,82],['C',62,114,24,114,22,86]]
+ ],
+ K:[
+  [['M',26,10],['L',26,110]],
+  [['M',76,12],['L',26,62]],
+  [['M',42,46],['L',78,110]]
+ ],
+ L:[
+  [['M',28,10],['L',28,110],['L',76,110]]
+ ],
+ M:[
+  [['M',16,10],['L',16,110]],
+  [['M',16,10],['L',50,72],['L',84,10]],
+  [['M',84,10],['L',84,110]]
+ ],
+ N:[
+  [['M',24,10],['L',24,110]],
+  [['M',24,10],['L',76,110]],
+  [['M',76,10],['L',76,110]]
+ ],
+ O:[
+  [['M',50,10],['C',14,10,14,110,50,110],['C',86,110,86,10,50,10]]
+ ],
+ P:[
+  [['M',26,10],['L',26,110]],
+  [['M',26,10],['L',56,10],['C',84,10,84,62,56,62],['L',26,62]]
+ ],
+ Q:[
+  [['M',50,10],['C',14,10,14,110,50,110],['C',86,110,86,10,50,10]],
+  [['M',56,82],['L',82,114]]
+ ],
+ R:[
+  [['M',25,10],['L',25,110]],
+  [['M',25,10],['L',56,10],['C',82,10,82,58,56,58],['L',25,58]],
+  [['M',50,58],['L',80,110]]
+ ],
+ S:[
+  [['M',74,26],['C',68,6,24,6,24,34],['C',24,58,78,56,78,84],['C',78,114,28,114,22,92]]
+ ],
+ T:[
+  [['M',20,10],['L',80,10]],
+  [['M',50,10],['L',50,110]]
+ ],
+ U:[
+  [['M',24,10],['L',24,74],['C',24,114,76,114,76,74],['L',76,10]]
+ ],
+ V:[
+  [['M',20,10],['L',50,110],['L',80,10]]
+ ],
+ W:[
+  [['M',12,10],['L',30,110],['L',50,42],['L',70,110],['L',88,10]]
+ ],
+ X:[
+  [['M',22,10],['L',78,110]],
+  [['M',78,10],['L',22,110]]
+ ],
+ Y:[
+  [['M',22,10],['L',50,60]],
+  [['M',78,10],['L',50,60],['L',50,110]]
+ ],
+ Z:[
+  [['M',22,10],['L',78,10],['L',22,110],['L',78,110]]
+ ],
+ // Huruf kecil a-z
+ a:[
+  [['M',68,54],['C',26,34,24,112,68,100]],
+  [['M',70,44],['L',70,110]]
+ ],
+ b:[
+  [['M',30,12],['L',30,110]],
+  [['M',30,56],['C',78,36,78,112,30,104]]
+ ],
+ c:[
+  [['M',74,56],['C',56,38,26,44,26,78],['C',26,112,58,114,74,96]]
+ ],
+ d:[
+  [['M',70,56],['C',22,36,22,112,70,104]],
+  [['M',70,12],['L',70,110]]
+ ],
+ e:[
+  [['M',28,76],['L',76,76],['C',76,42,26,42,26,78],['C',26,114,62,114,74,96]]
+ ],
+ f:[
+  [['M',68,24],['C',56,8,42,14,42,36],['L',42,110]],
+  [['M',26,52],['L',64,52]]
+ ],
+ g:[
+  [['M',70,56],['C',24,36,24,102,70,92]],
+  [['M',70,46],['L',70,100],['C',70,116,34,116,28,104]]
+ ],
+ h:[
+  [['M',28,12],['L',28,110]],
+  [['M',28,64],['C',42,42,72,44,72,68],['L',72,110]]
+ ],
+ i:[
+  [['M',50,48],['L',50,110]],
+  [['M',50,24],['L',50,30]]
+ ],
+ j:[
+  [['M',58,48],['L',58,98],['C',58,116,30,116,28,102]],
+  [['M',58,24],['L',58,30]]
+ ],
+ k:[
+  [['M',28,12],['L',28,110]],
+  [['M',70,48],['L',28,80]],
+  [['M',44,68],['L',74,110]]
+ ],
+ l:[
+  [['M',50,12],['L',50,110]]
+ ],
+ m:[
+  [['M',16,46],['L',16,110]],
+  [['M',16,64],['C',26,42,50,44,50,68],['L',50,110]],
+  [['M',50,64],['C',60,42,84,44,84,68],['L',84,110]]
+ ],
+ n:[
+  [['M',28,46],['L',28,110]],
+  [['M',28,64],['C',42,42,72,44,72,68],['L',72,110]]
+ ],
+ o:[
+  [['M',50,46],['C',18,46,18,110,50,110],['C',82,110,82,46,50,46]]
+ ],
+ p:[
+  [['M',30,44],['L',30,114]],
+  [['M',30,56],['C',78,38,78,102,30,94]]
+ ],
+ q:[
+  [['M',70,56],['C',22,38,22,102,70,94]],
+  [['M',70,44],['L',70,114]]
+ ],
+ r:[
+  [['M',32,46],['L',32,110]],
+  [['M',32,68],['C',42,46,62,44,72,54]]
+ ],
+ s:[
+  [['M',70,54],['C',58,40,28,42,28,60],['C',28,76,72,74,72,94],['C',72,112,34,114,24,98]]
+ ],
+ t:[
+  [['M',48,16],['L',48,96],['C',48,112,64,112,72,102]],
+  [['M',28,48],['L',68,48]]
+ ],
+ u:[
+  [['M',28,46],['L',28,88],['C',28,114,72,114,72,88],['L',72,46]],
+  [['M',72,46],['L',72,110]]
+ ],
+ v:[
+  [['M',24,48],['L',50,110],['L',76,48]]
+ ],
+ w:[
+  [['M',14,48],['L',30,110],['L',50,62],['L',70,110],['L',86,48]]
+ ],
+ x:[
+  [['M',26,48],['L',74,110]],
+  [['M',74,48],['L',26,110]]
+ ],
+ y:[
+  [['M',26,48],['L',50,96]],
+  [['M',74,48],['L',34,114]]
+ ],
+ z:[
+  [['M',26,48],['L',74,48],['L',26,110],['L',74,110]]
+ ],
+ // Angka 0-9
+ '0':[
+  [['M',50,10],['C',18,10,18,110,50,110],['C',82,110,82,10,50,10]]
+ ],
+ '1':[
+  [['M',34,28],['L',52,10],['L',52,110]],
+  [['M',30,110],['L',72,110]]
+ ],
+ '2':[
+  [['M',26,34],['C',28,6,74,6,74,34],['C',74,56,42,76,24,110],['L',78,110]]
+ ],
+ '3':[
+  [['M',28,24],['C',44,6,74,12,74,34],['C',74,54,48,58,42,58],['C',50,58,78,64,78,86],['C',78,112,38,116,24,96]]
+ ],
+ '4':[
+  [['M',62,10],['L',20,78],['L',80,78]],
+  [['M',62,10],['L',62,110]]
+ ],
+ '5':[
+  [['M',72,12],['L',32,12],['L',28,54],['C',56,42,80,58,76,86],['C',72,114,34,114,24,96]]
+ ],
+ '6':[
+  [['M',68,16],['C',34,6,22,48,24,84],['C',26,114,76,114,76,82],['C',76,56,28,56,24,82]]
+ ],
+ '7':[
+  [['M',24,12],['L',78,12],['L',38,110]]
+ ],
+ '8':[
+  [['M',50,10],['C',22,10,22,56,50,58],['C',80,60,80,110,50,110],['C',20,110,20,60,50,58],['C',78,56,78,10,50,10]]
+ ],
+ '9':[
+  [['M',74,40],['C',74,8,24,8,24,40],['C',24,68,74,68,74,40]],
+  [['M',74,40],['L',74,84],['C',74,114,38,114,28,98]]
+ ]
+};
+
+const digitWords=['NOL','SATU','DUA','TIGA','EMPAT','LIMA','ENAM','TUJUH','DELAPAN','SEMBILAN'];
+const digitPics=['0️⃣','1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣'];
+let writeMode='upper',drawnPoints=[],demoRaf=null;
+
+function getTraceItem(){
+ if(writeMode==='digit'){
+  const idx=traceIndex%10;
+  return{ch:String(idx),word:digitWords[idx],pic:digitPics[idx],total:10};
+ }
+ const a=alphabetData[traceIndex%alphabetData.length];
+ return{
+  ch:writeMode==='lower'?a[0].toLowerCase():a[0],
+  word:a[1],
+  pic:a[2],
+  total:alphabetData.length
+ };
+}
+
+function setWriteMode(mode){
+ writeMode=mode;
+ traceIndex=0;
+ ['upper','lower','digit'].forEach(m=>$('writeMode-'+m).classList.toggle('active-tab',m===mode));
+ syncSelectionButtons();
+ updateTraceUI();
+}
+
+function updateTraceUI(){
+ const item=getTraceItem();
+ $('traceLetter').textContent=item.ch;
+ $('traceWord').textContent=item.word;
+ $('tracePic').textContent=item.pic;
+ clearCanvas();
+}
+
+function speakTraceTarget(){
+ const item=getTraceItem();
+ speak(item.ch,writeMode==='digit'?'number':'letter');
+}
+
+function sampleStrokePoints(strokes,ox,oy,scale){
+ const pts=[];
+ strokes.forEach(cmds=>{
+  let cx=0,cy=0;
+  cmds.forEach(c=>{
+   if(c[0]==='M'){cx=ox+c[1]*scale;cy=oy+c[2]*scale;pts.push({x:cx,y:cy});}
+   else if(c[0]==='L'){
+    const nx=ox+c[1]*scale,ny=oy+c[2]*scale;
+    for(let t=0.2;t<=1.01;t+=0.2)pts.push({x:cx+(nx-cx)*t,y:cy+(ny-cy)*t});
+    cx=nx;cy=ny;
+   }else if(c[0]==='C'){
+    const x1=ox+c[1]*scale,y1=oy+c[2]*scale,x2=ox+c[3]*scale,y2=oy+c[4]*scale,x3=ox+c[5]*scale,y3=oy+c[6]*scale;
+    for(let t=0.1;t<=1.01;t+=0.1){
+     const mt=1-t;
+     pts.push({
+      x:mt*mt*mt*cx+3*mt*mt*t*x1+3*mt*t*t*x2+t*t*t*x3,
+      y:mt*mt*mt*cy+3*mt*mt*t*y1+3*mt*t*t*y2+t*t*t*y3
+     });
+    }
+    cx=x3;cy=y3;
+   }
+  });
+ });
+ return pts;
+}
+
+function tracePathCmds(cmds,ox,oy,scale){
+ ctx.beginPath();
+ cmds.forEach(c=>{
+  if(c[0]==='M')ctx.moveTo(ox+c[1]*scale,oy+c[2]*scale);
+  else if(c[0]==='L')ctx.lineTo(ox+c[1]*scale,oy+c[2]*scale);
+  else if(c[0]==='C')ctx.bezierCurveTo(ox+c[1]*scale,oy+c[2]*scale,ox+c[3]*scale,oy+c[4]*scale,ox+c[5]*scale,oy+c[6]*scale);
+ });
+}
+
+function strokeStartEnd(cmds,ox,oy,scale){
+ const first=cmds[0];
+ const sx=ox+first[1]*scale,sy=oy+first[2]*scale;
+ const second=cmds[1]||first;
+ const nx=ox+(second[0]==='C'?second[1]:second[1])*scale;
+ const ny=oy+(second[0]==='C'?second[2]:second[2])*scale;
+ const last=cmds[cmds.length-1];
+ const prev=cmds[cmds.length-2]||first;
+ const px=ox+(prev[0]==='C'?prev[5]:prev[1])*scale;
+ const py=oy+(prev[0]==='C'?prev[6]:prev[2])*scale;
+ let ex,ey,ang;
+ if(last[0]==='C'){
+  ex=ox+last[5]*scale;ey=oy+last[6]*scale;
+  ang=Math.atan2(ey-(oy+last[4]*scale),ex-(ox+last[3]*scale));
+ }else{
+  ex=ox+last[1]*scale;ey=oy+last[2]*scale;
+  ang=Math.atan2(ey-py,ex-px);
+ }
+ const startAng=Math.atan2(ny-sy,nx-sx);
+ return{sx,sy,ex,ey,ang,startAng};
+}
+
+function drawArrowHead(x,y,angle){
+ const size=10;
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.rotate(angle);
+ ctx.beginPath();
+ ctx.moveTo(4,0);
+ ctx.lineTo(-size,-size*0.58);
+ ctx.lineTo(-size,size*0.58);
+ ctx.closePath();
+ ctx.fillStyle='#ff6f9c';
+ ctx.fill();
+ ctx.restore();
+}
+
+function drawStepBadge(x,y,num){
+ ctx.save();
+ ctx.beginPath();
+ ctx.arc(x,y,10,0,Math.PI*2);
+ ctx.fillStyle='#ff964f';
+ ctx.fill();
+ ctx.lineWidth=2;
+ ctx.strokeStyle='#ffffff';
+ ctx.stroke();
+ ctx.fillStyle='#ffffff';
+ ctx.font='900 12px "Trebuchet MS", Arial, sans-serif';
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.fillText(String(num),x,y+0.5);
+ ctx.restore();
+}
+
+function drawGuideLetter(){
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width)return;
+ const ch=getTraceItem().ch;
+ const strokes=letterStrokes[ch];
+ if(!strokes)return;
+ const scale=1.9;
+ const ox=(rect.width-100*scale)/2;
+ const oy=(280-120*scale)/2-2;
+
+ ctx.save();
+ // 1. Faint solid letter track
+ ctx.strokeStyle='rgba(108, 99, 255, 0.14)';
+ ctx.lineWidth=28;
+ ctx.lineCap='round';
+ ctx.lineJoin='round';
+ strokes.forEach(cmds=>{
+  tracePathCmds(cmds,ox,oy,scale);
+  ctx.stroke();
+ });
+
+ // 2. Dashed guide lines
+ ctx.setLineDash([7,6]);
+ ctx.strokeStyle='rgba(92, 84, 232, 0.72)';
+ ctx.lineWidth=2.5;
+ strokes.forEach(cmds=>{
+  tracePathCmds(cmds,ox,oy,scale);
+  ctx.stroke();
+ });
+ ctx.setLineDash([]);
+ ctx.restore();
+
+ // 3. Arrowheads and numbered starting dots
+ const placed=[];
+ strokes.forEach((cmds,idx)=>{
+  const info=strokeStartEnd(cmds,ox,oy,scale);
+  const closed=Math.hypot(info.ex-info.sx,info.ey-info.sy)<4;
+  if(closed){
+   // Place arrowhead slightly before closing so it doesn't sit on badge 1
+   drawArrowHead(info.sx+22,info.sy+4,Math.PI);
+  }else{
+   drawArrowHead(info.ex,info.ey,info.ang);
+  }
+  let bx=info.sx,by=info.sy;
+  if(placed.some(p=>Math.hypot(p.x-bx,p.y-by)<20)){
+   bx+=Math.cos(info.startAng)*22;
+   by+=Math.sin(info.startAng)*22;
+  }
+  placed.push({x:bx,y:by});
+  drawStepBadge(bx,by,idx+1);
+ });
+}
+
+function animateStrokeDemo(){
+ if(demoRaf)cancelAnimationFrame(demoRaf);
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width)return;
+ const ch=getTraceItem().ch;
+ const strokes=letterStrokes[ch];
+ if(!strokes)return;
+ const scale=1.9;
+ const ox=(rect.width-100*scale)/2;
+ const oy=(280-120*scale)/2-2;
+ const strokePts=strokes.map(s=>sampleStrokePoints([s],ox,oy,scale));
+ const totalPts=strokePts.reduce((acc,s)=>acc+s.length,0);
+ if(!totalPts)return;
+ clearCanvas();
+ let step=0;
+ const tick=()=>{
+  ctx.clearRect(0,0,rect.width,280);
+  drawGuideLetter();
+  let rem=step;
+  ctx.save();
+  ctx.lineWidth=10;
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+  ctx.strokeStyle='rgba(255, 111, 156, 0.75)';
+  let head=null;
+  for(const pts of strokePts){
+   if(rem<=0)break;
+   const take=Math.min(pts.length,rem);
+   ctx.beginPath();
+   pts.slice(0,take).forEach((p,idx)=>idx===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+   ctx.stroke();
+   head=pts[take-1];
+   rem-=pts.length;
+  }
+  if(head){
+   ctx.beginPath();
+   ctx.arc(head.x,head.y,11,0,Math.PI*2);
+   ctx.fillStyle='#ff964f';
+   ctx.fill();
+   ctx.lineWidth=3;
+   ctx.strokeStyle='#fff';
+   ctx.stroke();
+  }
+  ctx.restore();
+  step+=1;
+  if(step<=totalPts+8){
+   demoRaf=requestAnimationFrame(tick);
+  }else{
+   demoRaf=null;
+   clearCanvas();
+  }
+ };
+ demoRaf=requestAnimationFrame(tick);
+}
+
+function resizeCanvas(){
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width)return;
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=rect.width*dpr;
+ canvas.height=280*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ drawGuideLetter();
+}
+
+function setPenColor(c,el){
+ penColor=c;
+ document.querySelectorAll('.color-dot').forEach(d=>{
+  d.classList.remove('active');
+  d.setAttribute('aria-pressed','false');
+ });
+ el.classList.add('active');
+ el.setAttribute('aria-pressed','true');
+}
+
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{
+ if(demoRaf){cancelAnimationFrame(demoRaf);demoRaf=null;clearCanvas();}
+ drawing=true;hasDrawn=true;
+ const p=point(e);
+ drawnPoints.push(p);
+ ctx.beginPath();
+ ctx.lineWidth=12;
+ ctx.lineCap='round';
+ ctx.lineJoin='round';
+ ctx.strokeStyle=penColor;
+ ctx.moveTo(p.x,p.y);
+ canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!drawing)return;
+ const p=point(e);
+ drawnPoints.push(p);
+ ctx.lineTo(p.x,p.y);
+ ctx.stroke();
+});
+canvas.addEventListener('pointerup',()=>drawing=false);
+canvas.addEventListener('pointercancel',()=>drawing=false);
+
+function clearCanvas(){
+ if(demoRaf){cancelAnimationFrame(demoRaf);demoRaf=null;}
+ hasDrawn=false;
+ drawnPoints=[];
+ $('writeFeedback').textContent='';
+ const rect=canvas.getBoundingClientRect();
+ ctx.clearRect(0,0,rect.width,280);
+ drawGuideLetter();
+}
+
+function changeTrace(d){
+ const total=getTraceItem().total;
+ traceIndex=(traceIndex+d+total)%total;
+ updateTraceUI();
+}
+
+function checkStrokeCoverage(){
+ const rect=canvas.getBoundingClientRect();
+ const ch=getTraceItem().ch;
+ const strokes=letterStrokes[ch];
+ if(!rect.width||!strokes)return 1;
+ const scale=1.9;
+ const ox=(rect.width-100*scale)/2;
+ const oy=(280-120*scale)/2-2;
+ const guidePts=sampleStrokePoints(strokes,ox,oy,scale);
+ if(!guidePts.length)return 1;
+ const hit=guidePts.filter(g=>drawnPoints.some(d=>Math.hypot(d.x-g.x,d.y-g.y)<=28)).length;
+ return hit/guidePts.length;
+}
+
+function saveWriting(){
+ if(!hasDrawn){
+  $('writeFeedback').textContent='Tulis atau tebalkan garis putus-putus dulu di kotak ya! ✏️';
+  $('writeFeedback').className='feedback bad';
+  return;
+ }
+ const cov=checkStrokeCoverage();
+ if(cov<0.30){
+  $('writeFeedback').textContent='Ayo tebalkan mengikuti garis putus-putus lebih lengkap lagi ya! ✏️';
+  $('writeFeedback').className='feedback bad';
+  playTone(false);
+  return;
+ }
+ if(cov>=0.65){
+  $('writeFeedback').textContent='Luar biasa! Tulisanmu sangat rapi mengikuti panduan! 🌟';
+  $('writeFeedback').className='feedback good';
+  addReward(2,'write');
+ }else{
+  $('writeFeedback').textContent='Bagus sekali! Terus berlatih menebalkan huruf ya! ⭐';
+  $('writeFeedback').className='feedback good';
+  addReward(1,'write');
+ }
+}
+
+/* BERHITUNG */
+function setCountTab(tab){
+ ['numbers','math'].forEach(t=>{
+  $('countTab-'+t).classList.toggle('active-tab',t===tab);
+  $('countPanel-'+t).classList.toggle('active',t===tab);
+ });
+ syncSelectionButtons();
+}
+
+function changeNumber(d){
+ currentNumber=Math.max(1,Math.min(20,currentNumber+d));
+ $('numberDisplay').textContent=currentNumber;
+ $('countObjects').innerHTML=Array(currentNumber).fill('<span>🍎</span>').join('');
+}
+function speakNumber(){speak(currentNumber,'number')}
+
+let mathLevel='easy';
+function setMathLevel(lvl){
+ mathLevel=lvl;
+ ['easy','medium','hard'].forEach(l=>$('mathLvl-'+l).classList.toggle('active-tab',l===lvl));
+ syncSelectionButtons();
+ newMath();
+}
+function groupApples(n){
+ const arr=[];
+ for(let i=0;i<n;i+=5)arr.push('🍎'.repeat(Math.min(5,n-i)));
+ return arr.join(' ');
+}
+function newMath(){
+ mathDone=false;
+ const maxA=mathLevel==='easy'?5:mathLevel==='medium'?10:20;
+ const maxB=mathLevel==='easy'?4:mathLevel==='medium'?9:12;
+ const isAdd=Math.random()>0.45;
+ let a=1+Math.floor(Math.random()*maxA);
+ let b=1+Math.floor(Math.random()*maxB);
+ if(isAdd){
+  if(mathLevel==='easy'&&a+b>5){a=1+Math.floor(Math.random()*3);b=1+Math.floor(Math.random()*(5-a));}
+  else if(mathLevel==='medium'&&a+b>10){a=1+Math.floor(Math.random()*6);b=1+Math.floor(Math.random()*(10-a));}
+  else if(a+b>20){a=1+Math.floor(Math.random()*12);b=1+Math.floor(Math.random()*(20-a));}
+  mathAns=a+b;
+  $('mathQuestion').textContent=`${a} + ${b} = ?`;
+  $('mathVisual').textContent=`${groupApples(a)}  +  ${groupApples(b)}`;
+ }else{
+  if(b>a)[a,b]=[b,a];
+  if(a===b)a=Math.min(maxA,a+1);
+  if(a===b&&b>1)b--;
+  mathAns=a-b;
+  $('mathQuestion').textContent=`${a} − ${b} = ?`;
+  $('mathVisual').textContent=`${groupApples(a)}  (ambil ${b})`;
+ }
+ const opts=[mathAns];
+ while(opts.length<4){
+  const cand=Math.max(0,mathAns+Math.floor(Math.random()*7)-3);
+  if(!opts.includes(cand))opts.push(cand);
+ }
+ opts.sort(()=>Math.random()-0.5);
+ $('mathChoices').innerHTML=opts.map(v=>`<button class="tile-btn" onclick="answerMath(this,${v})">${v}</button>`).join('');
+ $('mathFeedback').textContent='';
+}
+
+function answerMath(btn,v){
+ if(mathDone)return;
+ if(v===mathAns){
+  mathDone=true;
+  btn.classList.add('correct');
+  $('mathFeedback').textContent='Benar sekali! Kamu pintar berhitung! 🌟';
+  $('mathFeedback').className='feedback good';
+  addReward(1,'count');
+ }else{
+  btn.classList.add('wrong');
+  $('mathFeedback').textContent='Belum tepat. Ayo hitung lagi apelnya!';
+  $('mathFeedback').className='feedback bad';
+  playTone(false);
+ }
+}
+
+/* TEBAK HURUF */
+const gameItems=[
+ ['KUCING','🐱'],['APEL','🍎'],['BOLA','⚽'],['SAPI','🐮'],
+ ['PISANG','🍌'],['GAJAH','🐘'],['IKAN','🐟'],['ZEBRA','🦓'],
+ ['DONAT','🍩'],['TOPI','🧢'],['ROTI','🍞'],['MANGGA','🥭'],
+ ['JERUK','🍊'],['NANAS','🍍'],['ELANG','🦅'],['HARIMAU','🐯'],
+ ['CICAK','🦎'],['ULAR','🐍'],['OBOR','🔦'],['WAJAH','🙂'],
+ ['YOYO','🪀'],['BUKU','📚'],['MEJA','🪑'],['RUMAH','🏠'],
+ ['BUNGA','🌸'],['POHON','🌳'],['MOBIL','🚗'],['PAYUNG','☂️'],
+ ['SEPATU','👟'],['LAMPU','💡']
+];
+function newGame(){
+ gameDone=false;
+ const item=gameItems[Math.floor(Math.random()*gameItems.length)];
+ gameWordFull=item[0];
+ gameAnswer=gameWordFull[0];
+ $('gamePicture').textContent=item[1];
+ $('gameWord').textContent='_ '+gameWordFull.slice(1);
+ const opts=[gameAnswer];
+ while(opts.length<4){
+  const l=String.fromCharCode(65+Math.floor(Math.random()*26));
+  if(!opts.includes(l))opts.push(l);
+ }
+ opts.sort(()=>Math.random()-0.5);
+ $('gameChoices').innerHTML=opts.map(x=>`<button class="tile-btn" onclick="answerGame(this,'${x}')">${x}</button>`).join('');
+ $('gameFeedback').textContent='';
+}
+
+function answerGame(btn,v){
+ if(gameDone)return;
+ if(v===gameAnswer){
+  gameDone=true;
+  btn.classList.add('correct');
+  $('gameWord').textContent=gameWordFull;
+  $('gameFeedback').textContent='Pintar! Huruf pertamanya '+gameAnswer+'! ⭐';
+  $('gameFeedback').className='feedback good';
+  speak(gameWordFull,'word');
+  addReward(1,'read');
+ }else{
+  btn.classList.add('wrong');
+  $('gameFeedback').textContent='Coba huruf yang lain ya!';
+  $('gameFeedback').className='feedback bad';
+  playTone(false);
+ }
+}
+
+/* KUIS PINTAR (115 SOAL BERBEDA) */
+const quizBank=[
+ // --- KATEGORI: MEMBACA & HURUF (40 soal) ---
+ {t:'read',q:'Huruf pertama kata APEL adalah ...',v:'🍎',a:['A','E','O'],c:'A'},
+ {t:'read',q:'Huruf pertama kata BOLA adalah ...',v:'⚽',a:['A','B','C'],c:'B'},
+ {t:'read',q:'Huruf pertama kata CICAK adalah ...',v:'🦎',a:['C','D','S'],c:'C'},
+ {t:'read',q:'Huruf pertama kata DONAT adalah ...',v:'🍩',a:['B','D','P'],c:'D'},
+ {t:'read',q:'Huruf pertama kata ELANG adalah ...',v:'🦅',a:['A','E','I'],c:'E'},
+ {t:'read',q:'Huruf pertama kata GAJAH adalah ...',v:'🐘',a:['G','J','K'],c:'G'},
+ {t:'read',q:'Huruf pertama kata HARIMAU adalah ...',v:'🐯',a:['H','M','R'],c:'H'},
+ {t:'read',q:'Huruf pertama kata IKAN adalah ...',v:'🐟',a:['E','I','U'],c:'I'},
+ {t:'read',q:'Huruf pertama kata JERUK adalah ...',v:'🍊',a:['G','J','Y'],c:'J'},
+ {t:'read',q:'Huruf pertama kata KUCING adalah ...',v:'🐱',a:['C','K','T'],c:'K'},
+ {t:'read',q:'Huruf pertama kata LEMON adalah ...',v:'🍋',a:['L','M','N'],c:'L'},
+ {t:'read',q:'Huruf pertama kata MANGGA adalah ...',v:'🥭',a:['M','N','W'],c:'M'},
+ {t:'read',q:'Huruf pertama kata NANAS adalah ...',v:'🍍',a:['M','N','P'],c:'N'},
+ {t:'read',q:'Huruf pertama kata OBOR adalah ...',v:'🔦',a:['A','O','U'],c:'O'},
+ {t:'read',q:'Huruf pertama kata PISANG adalah ...',v:'🍌',a:['B','P','R'],c:'P'},
+ {t:'read',q:'Huruf pertama kata ROTI adalah ...',v:'🍞',a:['L','R','T'],c:'R'},
+ {t:'read',q:'Huruf pertama kata SAPI adalah ...',v:'🐮',a:['C','S','Z'],c:'S'},
+ {t:'read',q:'Huruf pertama kata TOPI adalah ...',v:'🧢',a:['D','P','T'],c:'T'},
+ {t:'read',q:'Huruf pertama kata ULAR adalah ...',v:'🐍',a:['I','O','U'],c:'U'},
+ {t:'read',q:'Huruf pertama kata ZEBRA adalah ...',v:'🦓',a:['S','X','Z'],c:'Z'},
+ {t:'read',q:'Huruf terakhir pada kata BUKU adalah ...',v:'📚',a:['A','I','U'],c:'U'},
+ {t:'read',q:'Huruf terakhir pada kata SAPI adalah ...',v:'🐮',a:['A','I','E'],c:'I'},
+ {t:'read',q:'Huruf terakhir pada kata APEL adalah ...',v:'🍎',a:['K','L','M'],c:'L'},
+ {t:'read',q:'Huruf setelah A adalah ...',v:'🅰️ ➡️ ❓',a:['B','C','D'],c:'B'},
+ {t:'read',q:'Huruf setelah C adalah ...',v:'C ➡️ ❓',a:['B','D','E'],c:'D'},
+ {t:'read',q:'Huruf sebelum Z adalah ...',v:'❓ ➡️ Z',a:['W','X','Y'],c:'Y'},
+ {t:'read',q:'Manakah yang termasuk huruf vokal?',v:'🔤',a:['A','B','K'],c:'A'},
+ {t:'read',q:'Manakah yang juga huruf vokal?',v:'🗣️',a:['D','E','T'],c:'E'},
+ {t:'read',q:'Lengkapi kata: BA - ... = BAJU',v:'👕',a:['JA','JI','JU'],c:'JU'},
+ {t:'read',q:'Lengkapi kata: BU - ... = BUKU',v:'📚',a:['KA','KI','KU'],c:'KU'},
+ {t:'read',q:'Lengkapi kata: MA - ... = MATA',v:'👀',a:['TA','TI','TU'],c:'TA'},
+ {t:'read',q:'Lengkapi kata: ME - ... = MEJA',v:'🪑',a:['JA','JI','JO'],c:'JA'},
+ {t:'read',q:'Lengkapi kata: RO - ... = ROTI',v:'🍞',a:['TA','TI','TU'],c:'TI'},
+ {t:'read',q:'Lengkapi kata: SA - ... = SAPI',v:'🐮',a:['PA','PI','PU'],c:'PI'},
+ {t:'read',q:'Lengkapi kata: BO - ... = BOLA',v:'⚽',a:['LA','LI','LU'],c:'LA'},
+ {t:'read',q:'Lengkapi kata: KU - ... = KUDA',v:'🐴',a:['DA','DI','DU'],c:'DA'},
+ {t:'read',q:'Lengkapi kata: GI - ... = GIGI',v:'🦷',a:['GA','GI','GU'],c:'GI'},
+ {t:'read',q:'Lengkapi kata: SU - ... = SUSU',v:'🥛',a:['SA','SI','SU'],c:'SU'},
+ {t:'read',q:'Ada berapa huruf pada kata BOLA?',v:'⚽',a:['3','4','5'],c:'4'},
+ {t:'read',q:'Ada berapa huruf pada kata KUCING?',v:'🐱',a:['5','6','7'],c:'6'},
+
+ // --- KATEGORI: BERHITUNG & ANGKA (40 soal) ---
+ {t:'math',q:'Ada berapa bintang di bawah ini?',v:'⭐⭐⭐',a:['2','3','4'],c:'3'},
+ {t:'math',q:'Ada berapa apel di bawah ini?',v:'🍎🍎🍎🍎',a:['3','4','5'],c:'4'},
+ {t:'math',q:'Ada berapa bola di bawah ini?',v:'⚽⚽⚽⚽⚽',a:['4','5','6'],c:'5'},
+ {t:'math',q:'Ada berapa ikan di bawah ini?',v:'🐟🐟',a:['1','2','3'],c:'2'},
+ {t:'math',q:'Ada berapa bunga di bawah ini?',v:'🌸🌸🌸🌸🌸🌸',a:['5','6','7'],c:'6'},
+ {t:'math',q:'Ada berapa balon di bawah ini?',v:'🎈🎈🎈🎈🎈🎈🎈',a:['6','7','8'],c:'7'},
+ {t:'math',q:'Ada berapa kue di bawah ini?',v:'🍰🍰🍰🍰🍰🍰🍰🍰',a:['7','8','9'],c:'8'},
+ {t:'math',q:'Ada berapa hati di bawah ini?',v:'❤️❤️❤️❤️❤️❤️❤️❤️❤️',a:['8','9','10'],c:'9'},
+ {t:'math',q:'Ada berapa jeruk di bawah ini?',v:'🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊',a:['9','10','11'],c:'10'},
+ {t:'math',q:'Angka setelah 5 adalah ...',v:'5️⃣ ➡️ ❓',a:['4','6','8'],c:'6'},
+ {t:'math',q:'Angka setelah 9 adalah ...',v:'9 ➡️ ❓',a:['8','10','11'],c:'10'},
+ {t:'math',q:'Angka sebelum 8 adalah ...',v:'❓ ➡️ 8',a:['6','7','9'],c:'7'},
+ {t:'math',q:'Angka sebelum 4 adalah ...',v:'❓ ➡️ 4',a:['2','3','5'],c:'3'},
+ {t:'math',q:'Angka di antara 6 dan 8 adalah ...',v:'6, ❓, 8',a:['5','7','9'],c:'7'},
+ {t:'math',q:'Angka di antara 10 dan 12 adalah ...',v:'10, ❓, 12',a:['9','11','13'],c:'11'},
+ {t:'math',q:'Mana angka yang lebih besar?',v:'⚖️',a:['3','9','5'],c:'9'},
+ {t:'math',q:'Mana angka yang paling kecil?',v:'🔍',a:['2','7','10'],c:'2'},
+ {t:'math',q:'Berapa hasil 1 + 1?',v:'🍎 + 🍎',a:['1','2','3'],c:'2'},
+ {t:'math',q:'Berapa hasil 2 + 2?',v:'🍎🍎 + 🍎🍎',a:['3','4','5'],c:'4'},
+ {t:'math',q:'Berapa hasil 2 + 3?',v:'🍌🍌 + 🍌🍌🍌',a:['4','5','6'],c:'5'},
+ {t:'math',q:'Berapa hasil 4 + 1?',v:'🍊🍊🍊🍊 + 🍊',a:['4','5','6'],c:'5'},
+ {t:'math',q:'Berapa hasil 3 + 3?',v:'⭐⭐⭐ + ⭐⭐⭐',a:['5','6','7'],c:'6'},
+ {t:'math',q:'Berapa hasil 4 + 3?',v:'⚽⚽⚽⚽ + ⚽⚽⚽',a:['6','7','8'],c:'7'},
+ {t:'math',q:'Berapa hasil 5 + 3?',v:'5 + 3 = ?',a:['7','8','9'],c:'8'},
+ {t:'math',q:'Berapa hasil 4 + 5?',v:'4 + 5 = ?',a:['8','9','10'],c:'9'},
+ {t:'math',q:'Berapa hasil 5 + 5?',v:'✋ + ✋',a:['8','10','12'],c:'10'},
+ {t:'math',q:'Berapa hasil 6 + 4?',v:'6 + 4 = ?',a:['9','10','11'],c:'10'},
+ {t:'math',q:'Berapa hasil 7 + 5?',v:'7 + 5 = ?',a:['11','12','13'],c:'12'},
+ {t:'math',q:'Berapa hasil 3 − 1?',v:'🍎🍎🍎 (ambil 1)',a:['1','2','3'],c:'2'},
+ {t:'math',q:'Berapa hasil 4 − 2?',v:'🍪🍪🍪🍪 (ambil 2)',a:['1','2','3'],c:'2'},
+ {t:'math',q:'Berapa hasil 5 − 2?',v:'🎈🎈🎈🎈🎈 (ambil 2)',a:['2','3','4'],c:'3'},
+ {t:'math',q:'Berapa hasil 6 − 3?',v:'6 − 3 = ?',a:['2','3','4'],c:'3'},
+ {t:'math',q:'Berapa hasil 7 − 2?',v:'7 − 2 = ?',a:['4','5','6'],c:'5'},
+ {t:'math',q:'Berapa hasil 8 − 4?',v:'8 − 4 = ?',a:['3','4','5'],c:'4'},
+ {t:'math',q:'Berapa hasil 9 − 3?',v:'9 − 3 = ?',a:['5','6','7'],c:'6'},
+ {t:'math',q:'Berapa hasil 10 − 5?',v:'10 − 5 = ?',a:['4','5','6'],c:'5'},
+ {t:'math',q:'Ada 2 kucing, datang 3 kucing lagi. Jadi berapa?',v:'🐱🐱 + 🐱🐱🐱',a:['4','5','6'],c:'5'},
+ {t:'math',q:'Ibu punya 6 permen, dimakan 1. Sisa berapa?',v:'🍬',a:['4','5','6'],c:'5'},
+ {t:'math',q:'Satu tangan punya berapa jari?',v:'✋',a:['4','5','6'],c:'5'},
+ {t:'math',q:'Sepeda roda dua punya berapa roda?',v:'🚲',a:['2','3','4'],c:'2'},
+
+ // --- KATEGORI: DUNIA SEKITAR, BUAH, HEWAN, WARNA (35 soal) ---
+ {t:'world',q:'Buah apakah ini?',v:'🍌',a:['Pisang','Apel','Jeruk'],c:'Pisang'},
+ {t:'world',q:'Buah apakah ini?',v:'🍉',a:['Semangka','Mangga','Nanas'],c:'Semangka'},
+ {t:'world',q:'Buah apakah ini?',v:'🍇',a:['Anggur','Stroberi','Lemon'],c:'Anggur'},
+ {t:'world',q:'Buah apakah ini?',v:'🍓',a:['Stroberi','Pir','Kelapa'],c:'Stroberi'},
+ {t:'world',q:'Sayuran kesukaan kelinci adalah ...',v:'🐰',a:['🥕 Wortel','🍩 Donat','🍞 Roti'],c:'🥕 Wortel'},
+ {t:'world',q:'Mana buah yang berwarna merah?',v:'❓',a:['🍎 Apel','🍌 Pisang','🍋 Lemon'],c:'🍎 Apel'},
+ {t:'world',q:'Mana buah yang berwarna kuning dan rasanya asam?',v:'🍋',a:['Lemon','Anggur','Semangka'],c:'Lemon'},
+ {t:'world',q:'Minuman putih yang sehat untuk anak adalah ...',v:'🥛',a:['Susu','Kopi','Saus'],c:'Susu'},
+ {t:'world',q:'Hewan yang berbunyi "meong" adalah ...',v:'🐱',a:['Sapi','Kucing','Ikan'],c:'Kucing'},
+ {t:'world',q:'Hewan yang berbunyi "moo" dan menghasilkan susu adalah ...',v:'🐮',a:['Bebek','Sapi','Kambing'],c:'Sapi'},
+ {t:'world',q:'Hewan yang berbunyi "kwek-kwek" adalah ...',v:'🦆',a:['Bebek','Ayam','Kucing'],c:'Bebek'},
+ {t:'world',q:'Hewan yang berkokok di pagi hari adalah ...',v:'🐓',a:['Ayam','Katak','Ikan'],c:'Ayam'},
+ {t:'world',q:'Hewan yang suka melompat dan berbunyi "krok-krok" adalah ...',v:'🐸',a:['Katak','Ular','Gajah'],c:'Katak'},
+ {t:'world',q:'Hewan yang hidup di air adalah ...',v:'🌊',a:['🐟 Ikan','🐮 Sapi','🐱 Kucing'],c:'🐟 Ikan'},
+ {t:'world',q:'Hewan laut yang berukuran sangat besar adalah ...',v:'🐋',a:['Paus','Semut','Kelinci'],c:'Paus'},
+ {t:'world',q:'Hewan besar yang memiliki belalai panjang adalah ...',v:'🐘',a:['Singa','Gajah','Kuda'],c:'Gajah'},
+ {t:'world',q:'Hewan yang memiliki leher sangat panjang adalah ...',v:'🦒',a:['Jerapah','Kucing','Bebek'],c:'Jerapah'},
+ {t:'world',q:'Hewan yang bisa terbang tinggi dengan sayapnya adalah ...',v:'🦅',a:['Elang','Sapi','Kura-kura'],c:'Elang'},
+ {t:'world',q:'Serangga kecil yang menghasilkan madu manis adalah ...',v:'🐝',a:['Lebah','Laba-laba','Siput'],c:'Lebah'},
+ {t:'world',q:'Hewan yang memiliki sayap indah berwarna-warni adalah ...',v:'🦋',a:['Kupu-kupu','Ular','Katak'],c:'Kupu-kupu'},
+ {t:'world',q:'Hewan yang tidak memiliki kaki dan berjalan melata adalah ...',v:'🐍',a:['Ular','Kuda','Ayam'],c:'Ular'},
+ {t:'world',q:'Hewan yang membawa tempurung keras di punggungnya adalah ...',v:'🐢',a:['Kura-kura','Kelinci','Monyet'],c:'Kura-kura'},
+ {t:'world',q:'Benda yang dipakai di kepala untuk melindungi dari panas adalah ...',v:'🧢',a:['Topi','Sepatu','Sarung'],c:'Topi'},
+ {t:'world',q:'Benda yang dipakai di kaki saat pergi ke sekolah adalah ...',v:'👟',a:['Sepatu','Topi','Kacamata'],c:'Sepatu'},
+ {t:'world',q:'Alat yang dipakai saat hujan turun adalah ...',v:'☔',a:['Payung','Bantal','Sapu'],c:'Payung'},
+ {t:'world',q:'Benda yang berisi cerita dan gambar untuk dibaca adalah ...',v:'📖',a:['Buku','Sendok','Gelas'],c:'Buku'},
+ {t:'world',q:'Alat untuk menulis di buku tulis adalah ...',v:'✏️',a:['Pensil','Piring','Garpu'],c:'Pensil'},
+ {t:'world',q:'Benda bulat yang ditendang saat bermain di lapangan adalah ...',v:'⚽',a:['Bola','Meja','Kursi'],c:'Bola'},
+ {t:'world',q:'Benda yang bersinar terang di siang hari adalah ...',v:'☀️',a:['Matahari','Bulan','Lilin'],c:'Matahari'},
+ {t:'world',q:'Benda yang tampak di langit pada malam hari adalah ...',v:'🌙',a:['Bulan','Pelangi','Awan hujan'],c:'Bulan'},
+ {t:'world',q:'Warna daun pohon yang segar biasanya adalah ...',v:'🌿',a:['Hijau','Ungu','Hitam'],c:'Hijau'},
+ {t:'world',q:'Warna langit saat cuaca cerah adalah ...',v:'🌤️',a:['Biru','Cokelat','Hitam'],c:'Biru'},
+ {t:'world',q:'Kendaraan yang memiliki 4 roda dan berjalan di jalan raya adalah ...',v:'🚗',a:['Mobil','Sepeda','Perahu'],c:'Mobil'},
+ {t:'world',q:'Kendaraan panjang yang berjalan di atas rel adalah ...',v:'🚆',a:['Kereta api','Pesawat','Kapal'],c:'Kereta api'},
+ {t:'world',q:'Tempat kita belajar bersama ibu dan bapak guru adalah ...',v:'🏫',a:['Sekolah','Kolam','Dapur'],c:'Sekolah'}
+];
+
+const ROUND_SIZE=10;
+let quizCategory='all',quizMode='round',quizPool=[],quizScore=0;
+
+function buildQuizPool(cat,mode){
+ const src=cat==='all'?quizBank:quizBank.filter(q=>q.t===cat);
+ const list=[...src];
+ if(mode==='round'){
+  list.sort(()=>Math.random()-0.5);
+  return list.slice(0,Math.min(ROUND_SIZE,list.length));
+ }
+ return list;
+}
+
+function setQuizCategory(cat){
+ quizCategory=cat;
+ ['all','read','math','world'].forEach(c=>$('qCat-'+c).classList.toggle('active-tab',c===cat));
+ syncSelectionButtons();
+ startNewQuizRound();
+}
+
+function setQuizMode(mode){
+ quizMode=mode;
+ ['round','free'].forEach(m=>$('qMode-'+m).classList.toggle('active-tab',m===mode));
+ syncSelectionButtons();
+ startNewQuizRound();
+}
+
+function startNewQuizRound(){
+ quizPool=buildQuizPool(quizCategory,quizMode);
+ quizIndex=0;
+ quizScore=0;
+ $('quizActiveView').style.display='block';
+ $('quizSummaryView').style.display='none';
+ renderQuiz();
+}
+
+function shuffleQuiz(){
+ quizPool=[...quizPool].sort(()=>Math.random()-0.5);
+ quizIndex=0;
+ quizScore=0;
+ $('quizActiveView').style.display='block';
+ $('quizSummaryView').style.display='none';
+ renderQuiz();
+}
+
+function renderQuiz(){
+ const q=quizPool[quizIndex%quizPool.length];
+ quizAnswered=false;
+ const pos=(quizIndex%quizPool.length)+1;
+ $('quizNumber').textContent=quizMode==='round'?`Ronde: ${pos} / ${quizPool.length}`:`Pertanyaan ${pos} / ${quizPool.length}`;
+ $('quizScorePill').textContent=`✅ Benar: ${quizScore}`;
+ $('quizQuestion').textContent=q.q;
+ $('quizVisual').textContent=q.v;
+ $('quizChoices').innerHTML=q.a.map((a,i)=>`<button class="tile-btn" onclick="answerQuiz(this,${i})">${a}</button>`).join('');
+ $('quizFeedback').textContent='';
+ $('quizNextBtn').textContent=(quizMode==='round'&&pos===quizPool.length)?'🏁 Lihat Hasil Ronde':'➡️ Pertanyaan Berikutnya';
+}
+
+function answerQuiz(btn,idx){
+ if(quizAnswered)return;
+ quizAnswered=true;
+ const q=quizPool[quizIndex%quizPool.length];
+ const v=q.a[idx];
+ if(v===q.c){
+  quizScore++;
+  $('quizScorePill').textContent=`✅ Benar: ${quizScore}`;
+  btn.classList.add('correct');
+  $('quizFeedback').textContent='Hore! Jawabanmu benar! 🎉';
+  $('quizFeedback').className='feedback good';
+  addReward(2,q.t==='read'?'read':q.t==='math'?'count':undefined);
+ }else{
+  btn.classList.add('wrong');
+  $('quizFeedback').textContent='Belum tepat. Jawaban yang benar: '+q.c;
+  $('quizFeedback').className='feedback bad';
+  playTone(false);
+ }
+}
+
+function showQuizSummary(){
+ $('quizActiveView').style.display='none';
+ $('quizSummaryView').style.display='block';
+ const total=quizPool.length;
+ const bonus=quizScore>=7?3:1;
+ $('quizSummaryTitle').textContent=quizScore>=7?'Luar Biasa! 🏆':'Bagus Sekali! 🌟';
+ $('quizSummaryDesc').textContent=`Kamu menjawab benar ${quizScore} dari ${total} soal! Bonus +${bonus} bintang!`;
+ addReward(bonus);
+}
+
+function nextQuiz(){
+ if(quizMode==='round'&&quizIndex+1>=quizPool.length){
+  showQuizSummary();
+  return;
+ }
+ quizIndex++;
+ renderQuiz();
+}
+
+/* PRESTASI */
+function renderBadges(){
+ const badges=[
+  ['🌱','Pemula Hebat',5],
+  ['⭐','Bintang Kecil',10],
+  ['🚀','Penjelajah',20],
+  ['👑','Juara Cerdas',35]
+ ];
+ $('badgeList').innerHTML=badges.map(([i,n,v])=>
+  `<div class="badge-item ${state.stars>=v?'earned':''}">
+   <span class="b-ico">${i}</span>
+   <strong>${n}</strong>
+   <small>${v} bintang</small>
+  </div>`
+ ).join('');
+}
+
+/* PENGATURAN */
+function saveName(){
+ state.name=$('childName').value.trim();
+ persist();
+ const n=$('nameNotice');
+ n.textContent='✅ Nama tersimpan! Halo, '+(state.name||'Teman Hebat')+'!';
+ n.classList.add('show');
+ setTimeout(()=>n.classList.remove('show'),3000);
+}
+let parentGateExpected=0;
+function askReset(){
+ const a=12+Math.floor(Math.random()*14);
+ const b=11+Math.floor(Math.random()*14);
+ parentGateExpected=a+b;
+ $('parentGateQ').textContent=`Berapa ${a} + ${b}?`;
+ $('parentGateAns').value='';
+ $('parentGateErr').textContent='';
+ $('resetStep1').style.display='none';
+ $('resetStep2').style.display='block';
+}
+function cancelReset(){
+ $('resetStep2').style.display='none';
+ $('resetStep1').style.display='block';
+}
+function confirmReset(){
+ const val=Number($('parentGateAns').value);
+ if($('parentGateAns').value===''||val!==parentGateExpected){
+  $('parentGateErr').textContent='Jawaban verifikasi orang tua belum tepat.';
+  return;
+ }
+ state={stars:0,lessons:0,name:state.name,sound:true};
+ persist();
+ renderBadges();
+ cancelReset();
+ const n=$('resetNotice');
+ n.textContent='✅ Progres sudah diatur ulang. Ayo mulai lagi!';
+ n.classList.add('show');
+ setTimeout(()=>n.classList.remove('show'),3500);
+}
+
+let updateReady=false,appReloadRequested=false,appReloading=false,onlineNoticeTimer=null;
+function showUpdateReady(){
+ updateReady=true;
+ showConnectionNotice('Pembaruan aplikasi siap dipasang. Progres tersimpan di perangkat ini akan tetap ada.');
+ $('reloadAppBtn').style.display='inline-flex';
+}
+function applyAppUpdate(){
+ if(!('serviceWorker'in navigator))return;
+ appReloadRequested=true;
+ navigator.serviceWorker.getRegistration().then(registration=>{
+  if(registration&&registration.waiting){
+   registration.waiting.postMessage({type:'SKIP_WAITING'});
+  }else{
+   appReloadRequested=false;
+   showConnectionNotice('Pembaruan tidak ditemukan. Muat ulang halaman untuk mencoba kembali.');
+  }
+ }).catch(()=>{
+  appReloadRequested=false;
+  showConnectionNotice('Pembaruan gagal dimulai. Tutup lalu buka kembali aplikasi saat tersambung internet.');
+ });
+}
+function updateConnectionStatus(){
+ if(!navigator.onLine){
+  showConnectionNotice('Kamu sedang offline. Aplikasi dan progres yang tersimpan di perangkat tetap bisa digunakan.');
+  return;
+ }
+ if(updateReady)return;
+ showConnectionNotice('Koneksi internet tersambung kembali.',true);
+ clearTimeout(onlineNoticeTimer);
+ onlineNoticeTimer=setTimeout(()=>showConnectionNotice('',false),3500);
+}
+function registerAppWorker(){
+ if(!('serviceWorker'in navigator)||!location.protocol.startsWith('http'))return;
+ navigator.serviceWorker.register('./sw.js').then(registration=>{
+  if(registration.waiting&&navigator.serviceWorker.controller)showUpdateReady();
+  registration.addEventListener('updatefound',()=>{
+   const worker=registration.installing;
+   if(!worker)return;
+   worker.addEventListener('statechange',()=>{
+    if(worker.state==='installed'&&navigator.serviceWorker.controller)showUpdateReady();
+   });
+  });
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+   if(!appReloadRequested||appReloading)return;
+   appReloading=true;
+   window.location.reload();
+  });
+ }).catch(()=>{
+  showConnectionNotice('Aplikasi bisa digunakan, tetapi mode offline belum berhasil disiapkan. Periksa koneksi lalu muat ulang.');
+ });
+}
+
+function init(){
+ renderAlphabet();
+ renderReadTarget();
+ changeNumber(0);
+ newMath();
+ newGame();
+ startNewQuizRound();
+ renderBadges();
+ updateStats();
+ renderPlan();
+ syncSelectionButtons();
+ $('childName').value=state.name||'';
+ if(!navigator.onLine)updateConnectionStatus();
+ window.addEventListener('online',updateConnectionStatus);
+ window.addEventListener('offline',updateConnectionStatus);
+ registerAppWorker();
+}
+
+window.addEventListener('resize',()=>{
+ if($('page-write').classList.contains('active'))resizeCanvas();
+});
+
+init();
+</script>
+</body>
+</html>
